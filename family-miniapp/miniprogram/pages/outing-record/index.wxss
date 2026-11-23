@@ -26,7 +26,7 @@
   padding: 0 22rpx;
   border-radius: var(--radius-ctl);
   background: #ffffff;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   font-size: 27rpx;
   color: var(--ink);
 }

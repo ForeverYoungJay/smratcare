@@ -8,12 +8,21 @@ function roleText(codes = []) {
     MEDICAL_EMPLOYEE: '医生/医护',
     LOGISTICS_EMPLOYEE: '后勤',
     LOGISTICS_MINISTER: '后勤主管',
-    HR_MINISTER: '人事',
+    HR_MINISTER: '人事主管',
+    HR_EMPLOYEE: '人事专员',
     FINANCE_EMPLOYEE: '财务',
+    FINANCE_MINISTER: '财务主管',
+    MARKETING_EMPLOYEE: '市场专员',
+    MARKETING_MINISTER: '市场主管',
+    GUARD: '安保',
+    ADMIN: '系统管理员',
+    SYS_ADMIN: '系统管理员',
+    STAFF: '',
     DIRECTOR: '院长'
   };
-  const rows = (codes || []).map((code) => labels[String(code).toUpperCase()] || code).filter(Boolean);
-  return rows.length ? rows.join(' / ') : '员工';
+  // 未登记的编码不直接展示给员工，统一归为“员工”
+  const rows = (codes || []).map((code) => labels[String(code).toUpperCase()]).filter(Boolean);
+  return rows.length ? Array.from(new Set(rows)).join(' / ') : '员工';
 }
 
 function normalizeContact(item) {

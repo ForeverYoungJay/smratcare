@@ -42,4 +42,5 @@
       <text wx:else>没有更多了</text>
     </view>
   </view>
+  <staff-tabbar current="tasks" />
 </view>

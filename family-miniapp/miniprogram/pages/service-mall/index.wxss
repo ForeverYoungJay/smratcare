@@ -41,7 +41,7 @@
 .field-label {
   margin-bottom: 8rpx;
   font-size: 23rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .elder-row,
@@ -55,9 +55,9 @@
   min-height: 72rpx;
   padding: 0 18rpx;
   border-radius: 14rpx;
-  background: #FAFAF7;
-  border: 1rpx solid #D7DED8;
-  color: #22332E;
+  background: #FFFCF9;
+  border: 1rpx solid #EADFD6;
+  color: #2F2A26;
   font-size: 25rpx;
   display: flex;
   align-items: center;
@@ -73,7 +73,7 @@
   flex: 1;
 }
 
-.search-btn {
+button.search-btn {
   width: 128rpx;
   height: 72rpx;
   line-height: 72rpx;
@@ -90,7 +90,7 @@
   padding: 16rpx;
   border-radius: 18rpx;
   background: #ffffff;
-  border: 1rpx solid #E4E7E0;
+  border: 1rpx solid #F1E6DD;
 }
 
 .product-main {
@@ -111,8 +111,8 @@
   align-items: center;
   justify-content: center;
   padding: 0 16rpx;
-  color: #21705F;
-  background: #E8F3EF;
+  color: #C2552A;
+  background: #FDEEE5;
   font-size: 22rpx;
   line-height: 1.35;
   text-align: center;
@@ -132,7 +132,7 @@
 .name {
   font-size: 29rpx;
   line-height: 1.3;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 900;
 }
 
@@ -145,7 +145,7 @@
 .meta {
   margin-top: 8rpx;
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .stock {
@@ -156,7 +156,7 @@
 
 .stock-OUT { color: #C9504B; }
 .stock-LOW { color: #B27221; }
-.stock-OK { color: #21705F; }
+.stock-OK { color: #C2552A; }
 
 .qty-row {
   margin-top: 14rpx;
@@ -170,7 +170,7 @@
   color: #52615c;
 }
 
-.qty-btn {
+button.qty-btn {
   width: 52rpx;
   min-width: 52rpx;
   height: 52rpx;
@@ -178,8 +178,8 @@
   margin: 0;
   padding: 0;
   border-radius: 50%;
-  background: #E4E7E0;
-  color: #22332E;
+  background: #F1E6DD;
+  color: #2F2A26;
   font-size: 28rpx;
 }
 
@@ -187,7 +187,7 @@
   width: 108rpx;
   height: 52rpx;
   border-radius: 999rpx;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   background: #ffffff;
   text-align: center;
   font-size: 24rpx;
@@ -225,7 +225,7 @@
 
 .tab-active {
   color: #ffffff;
-  background: #21705F;
+  background: #C2552A;
   font-weight: 900;
 }
 
@@ -233,8 +233,8 @@
   margin-top: 12rpx;
   padding: 16rpx;
   border-radius: 16rpx;
-  background: #FAFAF7;
-  border: 1rpx solid #E4E7E0;
+  background: #FFFCF9;
+  border: 1rpx solid #F1E6DD;
 }
 
 .order-head,
@@ -249,7 +249,7 @@
   flex: 1;
   min-width: 0;
   font-size: 24rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 800;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -259,7 +259,7 @@
 .order-status,
 .order-more {
   font-size: 22rpx;
-  color: #21705F;
+  color: #C2552A;
   font-weight: 800;
 }
 

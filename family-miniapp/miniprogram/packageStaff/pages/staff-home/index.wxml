@@ -1,10 +1,9 @@
 <view class="container">
-  <view class="home-head">
-    <view>
-      <view class="section-title">{{greeting}}，{{dashboard.staffName}}</view>
-      <view class="section-subtitle">{{dashboard.roleText}} · {{dashboard.shiftName}}</view>
-    </view>
-    <text class="pill {{levelClass}}">{{levelText}}</text>
+  <view class="hero">
+    <view class="hero-kicker">{{greeting}}，{{dashboard.staffName}} · {{dashboard.roleText}}</view>
+    <view class="hero-title">工作有序 · 照护用心</view>
+    <view class="hero-sub">{{dashboard.shiftName}} · 岗位任务 · 常用操作</view>
+    <text class="pill hero-pill {{levelClass}}">{{levelText}}</text>
   </view>
 
   <state-view
@@ -91,18 +90,14 @@
       </block>
     </view>
 
-    <view class="surface panel">
-      <view class="panel-head">
-        <text class="panel-title">常用工作</text>
-        <text class="section-subtitle">移动端现场闭环</text>
-      </view>
-      <view class="quick-grid">
-        <block wx:for="{{dashboard.quickEntries}}" wx:key="route">
-          <view class="quick-entry" data-path="{{item.route}}" bindtap="goPage">
-            <text class="quick-title">{{item.title}}</text>
-            <text class="quick-desc">{{item.desc}}</text>
-          </view>
-        </block>
+    <view class="sec-head">
+      <text class="sec-title">常用服务</text>
+      <text class="sec-hint">按岗位权限显示</text>
+    </view>
+    <view class="svc-grid">
+      <view class="svc-tile" wx:for="{{dashboard.quickEntries}}" wx:key="route" data-path="{{item.route}}" bindtap="goPage">
+        <view class="svc-icon">{{item.icon}}</view>
+        <text class="svc-name">{{item.title}}</text>
       </view>
     </view>
 
@@ -122,8 +117,6 @@
       </block>
     </view>
 
-    <view class="staff-nav">
-      <button class="ghost-btn" data-path="/packageStaff/pages/staff-profile/index" bindtap="goPage">员工我的</button>
-    </view>
   </view>
+  <staff-tabbar current="home" />
 </view>

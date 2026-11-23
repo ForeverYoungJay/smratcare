@@ -594,6 +594,8 @@ public final class FamilyPortalModels {
     private String elderName;
     private String relation;
     private Boolean isPrimary;
+    /** true = 已提交、等待机构审核 */
+    private Boolean pending;
   }
 
   @Data

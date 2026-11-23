@@ -1,10 +1,40 @@
 <view class="container">
-  <view class="home-head">
-    <view>
-      <view class="section-title">家属看护中心</view>
-      <view class="section-subtitle">今日关键动态 · {{currentTime}}</view>
+  <view class="hero">
+    <view class="hero-kicker">家属端 · 今日关键动态 {{currentTime}}</view>
+    <view class="hero-title">让陪伴一直在线</view>
+    <view class="hero-sub">长者动态 · 预约服务 · 院方通知</view>
+    <view class="hero-icon">🌤️</view>
+  </view>
+
+  <view class="stat-row">
+    <view class="stat-cell" bindtap="goElders">
+      <view class="stat-value">{{elders.length || '—'}}</view>
+      <view class="stat-label">绑定长者</view>
     </view>
-    <button class="mini-btn" bindtap="goBind">绑定老人</button>
+    <view class="stat-cell" data-path="/pages/weekly-brief/index" bindtap="goPage">
+      <view class="stat-value">{{weeklyBrief ? weeklyBrief.healthCheckCount : '—'}}</view>
+      <view class="stat-label">本周健康检测</view>
+    </view>
+    <view class="stat-cell" data-path="/pages/messages/index" bindtap="goPage">
+      <view class="stat-value">{{weeklyBrief ? weeklyBrief.unreadMessageCount : '—'}}</view>
+      <view class="stat-label">未读提醒</view>
+    </view>
+  </view>
+
+  <view class="sec-head">
+    <text class="sec-title">常用服务</text>
+    <text class="sec-hint">按业务权限显示</text>
+  </view>
+  <view class="svc-grid">
+    <view class="svc-tile" wx:for="{{services}}" wx:key="path" data-path="{{item.path}}" bindtap="goPage">
+      <view class="svc-icon">{{item.icon}}</view>
+      <text class="svc-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="sec-head">
+    <text class="sec-title">长者最新动态</text>
+    <text class="sec-hint" bindtap="goElders">查看全部</text>
   </view>
 
   <view class="runtime-tip" wx:if="{{runtimeNotice}}">{{runtimeNotice}}</view>
@@ -34,7 +64,7 @@
     </picker>
   </view>
 
-  <swiper class="elder-swiper" indicator-dots="false" circular="{{elders.length > 1}}" current="{{elderIndex}}" bindchange="onElderChange">
+  <swiper class="elder-swiper" indicator-dots="{{false}}" circular="{{elders.length > 1}}" current="{{elderIndex}}" bindchange="onElderChange">
     <block wx:for="{{elders}}" wx:key="elderId">
       <swiper-item>
         <view class="surface elder-card">
@@ -209,7 +239,7 @@
 
   <view class="surface panel">
     <view class="panel-head">
-      <text class="panel-title">常用功能</text>
+      <text class="panel-title">更多功能</text>
     </view>
     <view class="entry-grid">
       <block wx:for="{{entries}}" wx:key="path">

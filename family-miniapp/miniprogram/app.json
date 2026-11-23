@@ -91,32 +91,46 @@
   },
   "window": {
     "navigationBarTitleText": "智养云",
-    "navigationBarBackgroundColor": "#e7f0eb",
+    "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f4f7f5",
+    "backgroundColor": "#FAF6F1",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
-    "color": "#7c8984",
-    "selectedColor": "#246b5f",
+    "color": "#A39890",
+    "selectedColor": "#C2552A",
     "backgroundColor": "#fbfdfc",
     "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/home/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/tab/tab-home-normal.png",
+        "selectedIconPath": "assets/tab/tab-home-active.png"
       },
       {
-        "pagePath": "pages/messages/index",
-        "text": "消息"
+        "pagePath": "pages/dynamic/index",
+        "text": "长者",
+        "iconPath": "assets/tab/tab-elder-normal.png",
+        "selectedIconPath": "assets/tab/tab-elder-active.png"
       },
       {
         "pagePath": "pages/services/index",
-        "text": "服务"
+        "text": "服务",
+        "iconPath": "assets/tab/tab-services-normal.png",
+        "selectedIconPath": "assets/tab/tab-services-active.png"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息",
+        "iconPath": "assets/tab/tab-messages-normal.png",
+        "selectedIconPath": "assets/tab/tab-messages-active.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tab/tab-me-normal.png",
+        "selectedIconPath": "assets/tab/tab-me-active.png"
       }
     ]
   },

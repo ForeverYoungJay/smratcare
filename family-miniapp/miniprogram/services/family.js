@@ -179,6 +179,13 @@ async function bindElder(payload) {
   );
 }
 
+async function getPendingBindings() {
+  return withFallback(
+    async () => request({ url: '/api/family/bindings/pending' }),
+    () => []
+  );
+}
+
 async function getMyElders() {
   return withFallback(
     async () => request({ url: '/api/family/bindings' }),
@@ -958,6 +965,7 @@ module.exports = {
   resolveFileUrl,
   getFamilyAuthBootstrap,
   bindElder,
+  getPendingBindings,
   getMyElders,
   ensureCurrentElderId,
   ensureAccessibleElderId,

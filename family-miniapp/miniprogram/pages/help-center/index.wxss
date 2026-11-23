@@ -6,21 +6,21 @@
   margin-top: 14rpx;
   padding: 18rpx;
   border-radius: 14rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #dbe3ea;
 }
 
 .support-title {
   font-size: 24rpx;
   font-weight: 700;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .support-text {
   margin-top: 8rpx;
   font-size: 22rpx;
   line-height: 1.6;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .group {
@@ -29,21 +29,21 @@
 
 .group-title {
   font-size: 24rpx;
-  color: #21705F;
+  color: #C2552A;
   font-weight: 700;
 }
 
 .qa-card {
   margin-top: 10rpx;
   padding: 16rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #e2e8f0;
   border-radius: 12rpx;
 }
 
 .qa {
   font-size: 25rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 700;
 }
 

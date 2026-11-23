@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "员工工作台",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "staff-tabbar": "/packageStaff/components/staff-tabbar/index"
+  }
 }

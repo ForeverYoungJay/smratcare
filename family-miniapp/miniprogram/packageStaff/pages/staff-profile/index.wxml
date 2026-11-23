@@ -57,4 +57,5 @@
     <button class="ghost-btn action" bindtap="goHome">回员工工作台</button>
     <button class="danger-btn action" bindtap="logout">退出登录</button>
   </view>
+  <staff-tabbar current="me" />
 </view>

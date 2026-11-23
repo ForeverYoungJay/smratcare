@@ -81,7 +81,7 @@
 
     <checkbox-group bindchange="onPolicyChange" wx:if="{{activeType === 'LEAVE'}}">
       <label class="policy-row">
-        <checkbox value="yes" checked="{{policyAcknowledged}}" color="#21705F" />
+        <checkbox value="yes" checked="{{policyAcknowledged}}" color="#137B68" />
         <text>我已阅读并确认请假制度，知晓排班补位要求</text>
       </label>
     </checkbox-group>

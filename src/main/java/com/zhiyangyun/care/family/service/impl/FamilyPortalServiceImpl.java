@@ -22,6 +22,8 @@ import com.zhiyangyun.care.elder.entity.lifecycle.ElderOutingRecord;
 import com.zhiyangyun.care.elder.mapper.BedMapper;
 import com.zhiyangyun.care.elder.mapper.ElderFamilyMapper;
 import com.zhiyangyun.care.elder.support.FamilyAuthorization;
+import com.zhiyangyun.care.nursing.support.CareLevelNames;
+import com.zhiyangyun.care.nursing.mapper.CareLevelMapper;
 import com.zhiyangyun.care.elder.mapper.ElderMapper;
 import com.zhiyangyun.care.elder.mapper.FamilyUserMapper;
 import com.zhiyangyun.care.elder.mapper.RoomMapper;
@@ -171,6 +173,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
   private static final int WECHAT_NOTIFY_REPLAY_CACHE_MAX_SIZE = 8192;
 
   private final ElderFamilyMapper elderFamilyMapper;
+  private final CareLevelMapper careLevelMapper;
   private final ElderMapper elderMapper;
   private final FamilyUserMapper familyUserMapper;
   private final BedMapper bedMapper;
@@ -246,7 +249,9 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       FamilyPortalProperties familyPortalProperties,
       FamilyWechatNotifyService familyWechatNotifyService,
       PasswordEncoder passwordEncoder,
-      ObjectMapper objectMapper) {
+      ObjectMapper objectMapper,
+      CareLevelMapper careLevelMapper) {
+    this.careLevelMapper = careLevelMapper;
     this.elderFamilyMapper = elderFamilyMapper;
     this.elderMapper = elderMapper;
     this.familyUserMapper = familyUserMapper;
@@ -315,7 +320,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       card.setAge(calculateAge(elder.getBirthDate()));
       card.setGender(toGenderText(elder.getGender()));
       card.setRoomNo(defaultText(roomTextMap.get(elder.getId()), "房间待分配"));
-      card.setCareLevel(defaultText(elder.getCareLevel(), "待评估"));
+      card.setCareLevel(CareLevelNames.resolve(careLevelMapper, orgId, elder.getCareLevel(), "待评估"));
       String status = resolveElderStatusText(orgId, elder.getId(), elder.getStatus());
       card.setStatus(status);
       card.setStatusType(resolveStatusType(status));
@@ -2259,6 +2264,8 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       relation.setRelation(defaultText(relationText, "家属"));
       relation.setIsPrimary(switchToPrimary ? 1 : 0);
       relation.setRemark(remark);
+      // 自助申请不直接放行：等机构核验亲属关系并逐项授权后才可查看长者信息
+      relation.setValidUntil(FamilyAuthorization.PENDING_REVIEW);
       elderFamilyMapper.insert(relation);
     } else {
       if (relationText != null) {
@@ -2272,7 +2279,29 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       }
       elderFamilyMapper.updateById(relation);
     }
-    return toBindRelationItem(relation, elder);
+    FamilyPortalModels.BindRelationItem item = toBindRelationItem(relation, elder);
+    item.setPending(FamilyAuthorization.pending(relation));
+    return item;
+  }
+
+  @Override
+  public List<FamilyPortalModels.BindRelationItem> listPendingBindings(Long orgId, Long familyUserId) {
+    List<ElderFamily> relations = elderFamilyMapper.selectList(
+        Wrappers.lambdaQuery(ElderFamily.class)
+            .eq(ElderFamily::getIsDeleted, 0)
+            .eq(ElderFamily::getOrgId, orgId)
+            .eq(ElderFamily::getFamilyUserId, familyUserId)
+            .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
+            .isNull(ElderFamily::getAuthorizedAt)
+            .orderByDesc(ElderFamily::getCreateTime));
+    Map<Long, ElderProfile> elderMap = loadElderMap(orgId, extractElderIds(relations));
+    List<FamilyPortalModels.BindRelationItem> list = new ArrayList<>();
+    for (ElderFamily relation : relations) {
+      FamilyPortalModels.BindRelationItem item = toBindRelationItem(relation, elderMap.get(relation.getElderId()));
+      item.setPending(true);
+      list.add(item);
+    }
+    return list;
   }
 
   @Override

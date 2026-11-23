@@ -16,7 +16,7 @@
   margin-top: 20rpx;
   padding: 18rpx;
   border-radius: 16rpx;
-  background: #E8F3EF;
+  background: #FDEEE5;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -30,7 +30,7 @@
 
 .guard-title {
   font-size: 26rpx;
-  color: #185C4E;
+  color: #A8461F;
   font-weight: 900;
 }
 
@@ -53,18 +53,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 20rpx;
-  border-bottom: 1rpx solid #E4E7E0;
+  border-bottom: 1rpx solid #F1E6DD;
   color: #34443f;
   font-size: 24rpx;
 }
 
 .line text:first-child {
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .line text:last-child {
   font-weight: 800;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .line:last-child {
@@ -88,7 +88,7 @@
   width: 220rpx;
   height: 56rpx;
   padding: 0 14rpx;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   border-radius: 12rpx;
   background: #ffffff;
   text-align: right;
@@ -103,7 +103,7 @@
   display: block;
   margin-bottom: 10rpx;
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .preset-list {
@@ -116,7 +116,7 @@
 .filter-chip {
   padding: 9rpx 18rpx;
   border-radius: 999rpx;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   background: #ffffff;
   color: #52615c;
   font-size: 23rpx;
@@ -124,8 +124,8 @@
 
 .preset-chip-active,
 .filter-chip-active {
-  background: #21705F;
-  border-color: #21705F;
+  background: #C2552A;
+  border-color: #C2552A;
   color: #ffffff;
   font-weight: 900;
 }
@@ -142,7 +142,7 @@
 
 .tip-text {
   margin-top: 10rpx;
-  color: #5C6F69;
+  color: #7A6E66;
   font-size: 22rpx;
   line-height: 1.55;
 }
@@ -190,8 +190,8 @@
   margin-top: 12rpx;
   padding: 16rpx;
   border-radius: 16rpx;
-  background: #FAFAF7;
-  border: 1rpx solid #E4E7E0;
+  background: #FFFCF9;
+  border: 1rpx solid #F1E6DD;
 }
 
 .order-top {
@@ -219,7 +219,7 @@
 
 .order-status {
   font-size: 22rpx;
-  color: #21705F;
+  color: #C2552A;
   font-weight: 900;
 }
 
@@ -231,7 +231,7 @@
 .order-sub {
   margin-top: 7rpx;
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
   line-height: 1.45;
 }
 
@@ -256,11 +256,11 @@
   50% { opacity: 1; }
 }
 
-.bill-items-toggle { padding: 16rpx 0; color: #21705F; font-size: 26rpx; }
+.bill-items-toggle { padding: 16rpx 0; color: #C2552A; font-size: 26rpx; }
 .bill-item-line { padding-left: 16rpx; }
 .bill-item-main { display: flex; flex-direction: column; }
 .bill-item-remark { font-size: 22rpx; color: #8a9a93; word-break: break-all; }
 .bill-items-empty { padding: 16rpx 0; font-size: 24rpx; color: #8a9a93; }
 .invoice-row { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 0; }
-.invoice-tip { font-size: 24rpx; color: #5C6F69; }
-.invoice-btn { border: 2rpx solid #21705F; color: #21705F; border-radius: 999rpx; background: transparent; }
+.invoice-tip { font-size: 24rpx; color: #7A6E66; }
+.invoice-btn { border: 2rpx solid #C2552A; color: #C2552A; border-radius: 999rpx; background: transparent; }

@@ -366,11 +366,11 @@ App({
     if (safeCount > 0) {
       const text = safeCount > 99 ? '99+' : String(safeCount);
       wx.setTabBarBadge({
-        index: 3,
+        index: 4,
         text
       });
       return;
     }
-    wx.removeTabBarBadge({ index: 3 });
+    wx.removeTabBarBadge({ index: 4 });
   }
 });

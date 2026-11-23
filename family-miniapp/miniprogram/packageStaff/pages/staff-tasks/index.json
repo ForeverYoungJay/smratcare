@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "员工待办",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "staff-tabbar": "/packageStaff/components/staff-tabbar/index"
+  }
 }

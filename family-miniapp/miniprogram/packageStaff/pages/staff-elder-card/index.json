@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "床边档案速查"
+  "navigationBarTitleText": "床边档案速查",
+  "usingComponents": {
+    "staff-tabbar": "/packageStaff/components/staff-tabbar/index"
+  }
 }

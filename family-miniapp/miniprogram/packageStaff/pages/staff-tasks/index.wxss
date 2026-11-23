@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 /* ===== 员工任务列表 · 紧凑高效 ===== */
 
 /* 工作台入口卡片 */
@@ -53,10 +55,10 @@
 }
 
 .filter.active {
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #137B68, #189983);
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 6rpx 16rpx rgba(33, 112, 95, 0.24);
+  box-shadow: 0 6rpx 16rpx rgba(19, 123, 104, 0.24);
 }
 
 /* 任务列表面板 */
@@ -139,10 +141,10 @@
   min-height: 60rpx;
   padding: 0 24rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #137B68, #189983);
   color: #ffffff;
   font-size: 24rpx;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 6rpx 14rpx rgba(33, 112, 95, 0.22);
+  box-shadow: 0 6rpx 14rpx rgba(19, 123, 104, 0.22);
 }

@@ -1,7 +1,9 @@
-<view class="container login-page">
+<view class="container login-page {{identity === 'staff' ? 'staff-mode' : ''}}">
   <view class="brand surface">
-    <view class="brand-title">智养云</view>
-    <view class="brand-subtitle">{{identity === 'staff' ? '员工移动工作台' : '连接照护现场，第一时间掌握长者状态'}}</view>
+    <view class="brand-icon">{{identity === 'staff' ? '✿' : '♡'}}</view>
+    <view class="brand-title">{{orgName === '默认机构' || orgName === '待完成正式环境配置' ? '智养云' : orgName}}</view>
+    <view class="brand-title">{{identity === 'staff' ? '员工工作服务' : '家属安心服务'}}</view>
+    <view class="brand-subtitle">{{identity === 'staff' ? '微信身份认证 · 员工账号绑定' : '欢迎使用家属服务，照护动态与院方通知一处可查'}}</view>
     <view class="runtime-warning" wx:if="{{!runtimeReady}}">{{runtimeNotice}}</view>
     <view class="runtime-tip" wx:elif="{{runtimeNotice}}">{{runtimeNotice}}</view>
     <view class="org-line">

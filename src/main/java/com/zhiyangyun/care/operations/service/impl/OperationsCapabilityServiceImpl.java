@@ -1,6 +1,10 @@
 package com.zhiyangyun.care.operations.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zhiyangyun.care.elder.entity.Bed;
+import com.zhiyangyun.care.elder.entity.ElderProfile;
+import com.zhiyangyun.care.elder.mapper.BedMapper;
+import com.zhiyangyun.care.elder.mapper.ElderMapper;
 import com.zhiyangyun.care.auth.entity.StaffAccount;
 import com.zhiyangyun.care.auth.mapper.StaffMapper;
 import com.zhiyangyun.care.auth.security.AuthContext;
@@ -129,7 +133,10 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -176,6 +183,8 @@ public class OperationsCapabilityServiceImpl implements OperationsCapabilityServ
   private final StaffMobileHandoverRecordMapper staffMobileHandoverRecordMapper;
   private final StaffMobilePatrolScanRecordMapper staffMobilePatrolScanRecordMapper;
   private final StaffMobileTaskReceiptMapper staffMobileTaskReceiptMapper;
+  private final ElderMapper elderMapper;
+  private final BedMapper bedMapper;
 
   public OperationsCapabilityServiceImpl(
       IncidentReportMapper incidentReportMapper,
@@ -203,7 +212,11 @@ public class OperationsCapabilityServiceImpl implements OperationsCapabilityServ
       MarketingReportService marketingReportService,
       StaffMobileHandoverRecordMapper staffMobileHandoverRecordMapper,
       StaffMobilePatrolScanRecordMapper staffMobilePatrolScanRecordMapper,
-      StaffMobileTaskReceiptMapper staffMobileTaskReceiptMapper) {
+      StaffMobileTaskReceiptMapper staffMobileTaskReceiptMapper,
+      ElderMapper elderMapper,
+      BedMapper bedMapper) {
+    this.elderMapper = elderMapper;
+    this.bedMapper = bedMapper;
     this.incidentReportMapper = incidentReportMapper;
     this.familyRechargeOrderMapper = familyRechargeOrderMapper;
     this.familyNotifyLogMapper = familyNotifyLogMapper;
@@ -1088,13 +1101,22 @@ public class OperationsCapabilityServiceImpl implements OperationsCapabilityServ
             .isNull(CareTaskDaily::getAssignedStaffId))
         .orderByAsc(CareTaskDaily::getPlanTime)
         .last("limit 20"));
+    // 一次批量查姓名与床号，员工端不展示内部 ID
+    Map<Long, String> elderNames = idTextMap(items.stream().map(CareTaskDaily::getElderId).toList(),
+        ids -> elderMapper.selectBatchIds(ids).stream()
+            .filter(e -> e.getFullName() != null)
+            .collect(Collectors.toMap(ElderProfile::getId, ElderProfile::getFullName, (a, b) -> a)));
+    Map<Long, String> bedNos = idTextMap(items.stream().map(CareTaskDaily::getBedId).toList(),
+        ids -> bedMapper.selectBatchIds(ids).stream()
+            .filter(b -> b.getBedNo() != null)
+            .collect(Collectors.toMap(Bed::getId, b -> b.getBedNo() + "床", (a, b) -> a)));
     List<StaffMobileTask> result = items.stream()
         .map(item -> staffMobileTask(
             "care-" + item.getId(),
             "CARE",
             "护理执行任务",
-            item.getElderId() == null ? "老人" : "老人 #" + item.getElderId(),
-            item.getBedId() == null ? "床位待确认" : "床位 #" + item.getBedId(),
+            elderNames.getOrDefault(item.getElderId(), "老人"),
+            bedNos.getOrDefault(item.getBedId(), "床位待确认"),
             formatTime(item.getPlanTime()),
             item.getStatus(),
             "MEDIUM",
@@ -1103,6 +1125,13 @@ public class OperationsCapabilityServiceImpl implements OperationsCapabilityServ
             List.of("核对床号和姓名", "完成护理操作", "记录异常和交接事项")))
         .toList();
     return result.isEmpty() && staffMobileDemoFallback ? fallbackStaffMobileTasksByModule("CARE") : result;
+  }
+
+  private static Map<Long, String> idTextMap(List<Long> ids,
+      java.util.function.Function<List<Long>, Map<Long, String>> loader) {
+    List<Long> distinct = ids.stream().filter(Objects::nonNull).distinct().toList();
+    // HashMap：任务的 elderId/bedId 可能为空，Map.of() 查 null 键会抛 NPE
+    return distinct.isEmpty() ? new java.util.HashMap<>() : new java.util.HashMap<>(loader.apply(distinct));
   }
 
   private List<StaffMobileTask> buildMedicationMobileTasks() {

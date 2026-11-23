@@ -14,7 +14,15 @@ public final class FamilyAuthorization {
   public static final String PHOTO = "PHOTO";
   public static final List<String> ALL = List.of(HEALTH, BILLING, PHOTO, "PROXY", "EMERGENCY");
 
+  /** 家属端自助申请、待机构审核：有效期置为该哨兵日期，所有"未过期"判断都会把它拦在外面 */
+  public static final LocalDate PENDING_REVIEW = LocalDate.of(1970, 1, 1);
+
   private FamilyAuthorization() {}
+
+  /** 机构授权（authorize）会写入 authorizedAt 并覆盖有效期，之后就不再是待审核 */
+  public static boolean pending(ElderFamily relation) {
+    return relation != null && relation.getAuthorizedAt() == null && PENDING_REVIEW.equals(relation.getValidUntil());
+  }
 
   /** 未过期（有效期含当天）；撤销的绑定已软删除，不会被查到 */
   public static boolean active(ElderFamily relation, LocalDate today) {

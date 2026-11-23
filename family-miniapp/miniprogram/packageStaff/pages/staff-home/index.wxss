@@ -1,50 +1,25 @@
-/* ===== 员工工作台 · 高效清晰 ===== */
-
-/* 顶栏：品牌渐变头部 */
-.home-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16rpx;
-  margin: 0 0 22rpx;
-  padding: 30rpx 28rpx;
-  border-radius: var(--radius-card);
-  background: linear-gradient(135deg, #21705F, #2E8A72);
-  box-shadow: 0 8rpx 24rpx rgba(33, 112, 95, 0.24);
-}
-
-.home-head .section-title {
-  color: #ffffff;
-  font-size: 40rpx;
-  font-weight: 800;
-}
-
-.home-head .section-subtitle {
-  margin-top: 6rpx;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 25rpx;
-}
+@import "../../staff-theme.wxss";
 
 /* 头部状态徽章：在渐变底上保持醒目 */
-.home-head .pill {
+.hero .pill {
   min-height: 48rpx;
   padding: 0 20rpx;
   font-size: 23rpx;
   font-weight: 800;
 }
 
-.home-head .pill-normal {
+.hero .pill-normal {
   background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
   border: 1rpx solid rgba(255, 255, 255, 0.35);
 }
 
-.home-head .pill-warning {
+.hero .pill-warning {
   background: #FBF0E2;
   color: #B27221;
 }
 
-.home-head .pill-danger {
+.hero .pill-danger {
   background: #C9504B;
   color: #ffffff;
 }
@@ -77,8 +52,8 @@
 /* 今日作战视图 */
 .battle-card {
   padding: 28rpx;
-  background: linear-gradient(135deg, rgba(33, 112, 95, 0.12), rgba(255, 255, 255, 0) 60%), var(--card);
-  border-color: rgba(33, 112, 95, 0.22);
+  background: linear-gradient(135deg, rgba(19, 123, 104, 0.12), rgba(255, 255, 255, 0) 60%), var(--card);
+  border-color: rgba(19, 123, 104, 0.22);
 }
 
 .battle-card.danger {
@@ -126,11 +101,11 @@
   min-height: 64rpx;
   padding: 0 26rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #137B68, #189983);
   color: #ffffff;
   font-size: 24rpx;
   font-weight: 800;
-  box-shadow: 0 6rpx 16rpx rgba(33, 112, 95, 0.28);
+  box-shadow: 0 6rpx 16rpx rgba(19, 123, 104, 0.28);
 }
 
 .battle-card.danger .battle-action {
@@ -154,7 +129,7 @@
   align-items: center;
   gap: 14rpx;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid rgba(33, 112, 95, 0.1);
+  border-bottom: 1rpx solid rgba(19, 123, 104, 0.1);
 }
 
 .hub-row:last-child {
@@ -165,8 +140,8 @@
   flex: none;
   padding: 2rpx 14rpx;
   border-radius: 8rpx;
-  background: rgba(33, 112, 95, 0.12);
-  color: #21705F;
+  background: rgba(19, 123, 104, 0.12);
+  color: #137B68;
   font-size: 21rpx;
   font-weight: 800;
 }
@@ -194,7 +169,7 @@
 }
 
 .hub-status.success {
-  color: #21705F;
+  color: #137B68;
 }
 
 .hub-status.danger {
@@ -242,7 +217,7 @@
   padding: 18rpx 14rpx;
   border-radius: var(--radius-ctl);
   background: var(--brand-soft);
-  border: 1rpx solid rgba(33, 112, 95, 0.12);
+  border: 1rpx solid rgba(19, 123, 104, 0.12);
 }
 
 .battle-cell:active {
@@ -284,7 +259,7 @@
   line-height: 56rpx;
   padding: 0 20rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #137B68, #189983);
   color: #ffffff;
   font-size: 22rpx;
   font-weight: 800;
@@ -409,48 +384,7 @@
   color: var(--brand);
   font-size: 25rpx;
   font-weight: 700;
-}
-
-/* 常用工作：快捷入口大而易点 */
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12rpx;
-  margin-top: 18rpx;
-}
-
-.quick-entry {
-  min-height: 132rpx;
-  padding: 22rpx 10rpx;
-  border-radius: var(--radius-ctl);
-  background: var(--brand-soft);
-  border: 1rpx solid rgba(33, 112, 95, 0.12);
-  text-align: center;
-}
-
-.quick-entry:active {
-  background: rgba(33, 112, 95, 0.16);
-  transform: translateY(2rpx);
-}
-
-.quick-title,
-.quick-desc {
-  display: block;
-}
-
-.quick-title {
-  color: var(--brand-deep);
-  font-size: 27rpx;
-  font-weight: 800;
-}
-
-.quick-desc {
-  margin-top: 8rpx;
-  color: var(--muted);
-  font-size: 21rpx;
-}
-
-/* 马上要处理列表 */
+}/* 马上要处理列表 */
 .task-row {
   display: flex;
   align-items: center;
@@ -507,4 +441,9 @@
 
 .staff-nav {
   margin-top: 22rpx;
+}
+.hero .hero-pill {
+  position: absolute;
+  top: 28rpx;
+  right: 28rpx;
 }

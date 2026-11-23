@@ -71,7 +71,11 @@ export const FAMILY_SCOPES = [
 ]
 
 /** 授权概况；authScopes 为空是历史绑定，仍按原来全部可见 */
+/** 与后端 FamilyAuthorization.PENDING_REVIEW 一致：家属端自助申请、待机构审核 */
+export const FAMILY_PENDING_REVIEW = '1970-01-01'
+
 export function familyScopeSummary(authScopes: string | null | undefined, validUntil: string | null | undefined, today: string) {
+  if (validUntil === FAMILY_PENDING_REVIEW) return { text: '家属自助申请 · 待核验授权（点“授权”审核通过）', tone: 'warning' as const }
   if (validUntil && validUntil < today) return { text: `授权已于 ${validUntil} 到期`, tone: 'danger' as const }
   if (authScopes == null) return { text: '历史绑定 · 未逐项核验（全部可见）', tone: 'warning' as const }
   const labels = FAMILY_SCOPES.filter((s) => authScopes.split(',').includes(s.value)).map((s) => s.label)

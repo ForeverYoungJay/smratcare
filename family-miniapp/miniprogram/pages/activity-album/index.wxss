@@ -1,24 +1,24 @@
 .card { padding: 24rpx; }
-.album-tabs { margin-top: 16rpx; display: flex; gap: 12rpx; padding: 8rpx; border-radius: 12rpx; background: #E8F3EF; }
+.album-tabs { margin-top: 16rpx; display: flex; gap: 12rpx; padding: 8rpx; border-radius: 12rpx; background: #FDEEE5; }
 .album-tab { flex: 1; height: 64rpx; line-height: 64rpx; text-align: center; border-radius: 10rpx; color: #47615a; font-size: 24rpx; }
-.album-tab.active { background: #21705F; color: #fff; font-weight: 700; }
-.empty { margin-top: 20rpx; padding: 32rpx 0; text-align: center; color: #5C6F69; font-size: 24rpx; background: #FAFAF7; border-radius: 12rpx; }
-.item { margin-top: 14rpx; padding: 14rpx; border: 1rpx solid #E4E7E0; border-radius: 12rpx; background: #FAFAF7; }
-.cover { height: 120rpx; border-radius: 10rpx; background: linear-gradient(120deg, #dbeafe, #E8F3EF); display: flex; align-items: center; justify-content: center; color: #21705F; font-size: 22rpx; }
+.album-tab.active { background: #C2552A; color: #fff; font-weight: 700; }
+.empty { margin-top: 20rpx; padding: 32rpx 0; text-align: center; color: #7A6E66; font-size: 24rpx; background: #FFFCF9; border-radius: 12rpx; }
+.item { margin-top: 14rpx; padding: 14rpx; border: 1rpx solid #F1E6DD; border-radius: 12rpx; background: #FFFCF9; }
+.cover { height: 120rpx; border-radius: 10rpx; background: linear-gradient(120deg, #dbeafe, #FDEEE5); display: flex; align-items: center; justify-content: center; color: #C2552A; font-size: 22rpx; }
 .cover-image,
 .cover-video { width: 100%; height: 240rpx; border-radius: 10rpx; background: #eef4f8; }
-.name { margin-top: 8rpx; font-size: 27rpx; color: #22332E; font-weight: 700; }
-.meta { margin-top: 6rpx; font-size: 22rpx; color: #5C6F69; }
+.name { margin-top: 8rpx; font-size: 27rpx; color: #2F2A26; font-weight: 700; }
+.meta { margin-top: 6rpx; font-size: 22rpx; color: #7A6E66; }
 .desc { margin-top: 6rpx; font-size: 23rpx; color: #34443f; }
 .actions { margin-top: 10rpx; display: flex; align-items: center; gap: 12rpx; }
-.small { width: 170rpx; height: 56rpx; line-height: 56rpx; font-size: 22rpx; }
-.comment { font-size: 22rpx; color: #5C6F69; }
+button.small { width: 170rpx; height: 56rpx; line-height: 56rpx; font-size: 22rpx; }
+.comment { font-size: 22rpx; color: #7A6E66; }
 .comment-panel { margin-top: 12rpx; padding: 12rpx; border: 1rpx solid #d8e2e8; border-radius: 10rpx; background: #fff; }
 .comment-title { font-size: 24rpx; color: #334155; font-weight: 600; }
-.comment-loading, .comment-empty { margin-top: 8rpx; font-size: 22rpx; color: #5C6F69; }
-.comment-row { margin-top: 10rpx; padding: 10rpx; border-radius: 8rpx; background: #FAFAF7; }
+.comment-loading, .comment-empty { margin-top: 8rpx; font-size: 22rpx; color: #7A6E66; }
+.comment-row { margin-top: 10rpx; padding: 10rpx; border-radius: 8rpx; background: #FFFCF9; }
 .comment-head { display: flex; justify-content: space-between; align-items: center; }
-.commenter { font-size: 23rpx; color: #22332E; font-weight: 600; }
+.commenter { font-size: 23rpx; color: #2F2A26; font-weight: 600; }
 .comment-time { font-size: 20rpx; color: #94a3b8; }
 .comment-content { margin-top: 4rpx; font-size: 23rpx; color: #334155; }
 .comment-editor { margin-top: 10rpx; display: flex; gap: 10rpx; align-items: center; }
@@ -29,4 +29,4 @@
 .retry-btn { margin-top: 14rpx; display: inline-block; height: 60rpx; line-height: 60rpx; font-size: 23rpx; padding: 0 30rpx; }
 
 .section-title-row { display: flex; align-items: center; justify-content: space-between; }
-.subscribe-link { font-size: 24rpx; color: #21705F; }
+.subscribe-link { font-size: 24rpx; color: #C2552A; }

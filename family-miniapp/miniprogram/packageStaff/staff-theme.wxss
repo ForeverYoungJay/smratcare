@@ -1,0 +1,22 @@
+/* 员工端主题：效果图青绿（#1A8570 / #2BA88A），覆盖 app.wxss 的家属端暖橙变量 */
+page {
+  --brand: #137B68;
+  --brand-deep: #0F6355;
+  --brand-soft: #E6F3EE;
+  --brand-gradient: linear-gradient(120deg, #137B68, #2BA88A);
+  --brand-shadow: rgba(19, 123, 104, 0.22);
+  --tile-1: #E6F3EE;
+  --tile-2: #ECEFFC;
+  --tile-3: #FDF0E4;
+  --tile-4: #F3EAFB;
+  --ink: #22332E;
+  --muted: #5C6F69;
+  --faint: #8A9A94;
+  --bg: #F2F6F4;
+  --border: #E3ECE8;
+  --shadow: 0 4rpx 16rpx rgba(34, 51, 46, 0.06);
+}
+
+.container {
+  background: linear-gradient(180deg, rgba(230, 243, 238, 0.9) 0, rgba(242, 246, 244, 0) 360rpx), var(--bg);
+}

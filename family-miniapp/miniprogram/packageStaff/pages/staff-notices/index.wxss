@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .search-row {
   display: flex;
   gap: 12rpx;
@@ -15,7 +17,7 @@
   font-size: 24rpx;
 }
 
-.search-btn {
+button.search-btn {
   width: 140rpx;
 }
 
@@ -57,7 +59,7 @@
   padding: 0 16rpx;
   border-radius: 999rpx;
   background: #E8F3EF;
-  color: #21705F;
+  color: #137B68;
   font-size: 21rpx;
   font-weight: 900;
   line-height: 46rpx;

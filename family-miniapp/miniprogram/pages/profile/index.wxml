@@ -1,58 +1,34 @@
 <view class="container">
   <view class="surface card" wx:if="{{loadError}}">
-    <view class="user-name">我的页面暂时不可用</view>
-    <view class="user-sub">{{loadError}}</view>
-    <view class="user-sub">如需帮助，请联系 {{supportInfo.supportPhone}}</view>
+    <view class="state-title">我的页面暂时不可用</view>
+    <view class="section-subtitle">{{loadError}}</view>
+    <view class="section-subtitle">如需帮助，请联系 {{supportInfo.supportPhone}}</view>
     <button class="ghost-btn action" bindtap="loadData">重新加载</button>
   </view>
-  <view class="surface card" wx:if="{{profile}}">
-    <view class="user-name">{{profile.realName}}</view>
-    <view class="user-sub">{{profile.phone}} · {{profile.preferredContact}}</view>
-    <view class="user-sub">已绑定 {{elderCount}} 位老人</view>
+
+  <block wx:if="{{profile}}">
+    <view class="hero profile-hero">
+      <view class="avatar">{{profile.realName ? profile.realName[0] : '家'}}</view>
+      <view class="profile-main">
+        <view class="hero-title">{{profile.realName || '欢迎使用家属服务'}}</view>
+        <view class="hero-sub">{{profile.phone}} · 已绑定 {{elderCount}} 位长者</view>
+      </view>
+    </view>
     <view class="warning-tip" wx:if="{{partialWarning}}">{{partialWarning}}</view>
 
     <view class="menu-list">
-      <view class="menu-item" data-path="/pages/weekly-brief/index" bindtap="go">
-        <text>家属周报</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/alert-center/index" bindtap="go">
-        <text>预警中心</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/todo-center/index" bindtap="go">
-        <text>待办中心</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/family-management/index" bindtap="go">
-        <text>我的家庭</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/profile-edit/index" bindtap="go">
-        <text>我的信息</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/notification-settings/index" bindtap="go">
-        <text>通知设置</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/capability-status/index" bindtap="go">
-        <text>能力状态</text>
-        <view class="menu-right">
-          <text class="menu-badge" wx:if="{{capabilityAlertCount > 0}}">{{capabilityAlertCount > 99 ? '99+' : capabilityAlertCount}}</text>
-          <text class="arrow">></text>
+      <view class="menu-row" wx:for="{{menus}}" wx:key="path" data-path="{{item.path}}" bindtap="go">
+        <view class="menu-icon">{{item.icon}}</view>
+        <view class="menu-main">
+          <view class="menu-title">{{item.title}}</view>
+          <view class="menu-desc">{{item.desc}}</view>
         </view>
-      </view>
-      <view class="menu-item" data-path="/pages/settings-security/index" bindtap="go">
-        <text>隐私与安全</text>
-        <text class="arrow">></text>
-      </view>
-      <view class="menu-item" data-path="/pages/help-center/index" bindtap="go">
-        <text>帮助与反馈</text>
-        <text class="arrow">></text>
+        <text class="menu-badge" wx:if="{{item.path === '/pages/capability-status/index' && capabilityAlertCount > 0}}">{{capabilityAlertCount > 99 ? '99+' : capabilityAlertCount}}</text>
+        <text class="menu-arrow">›</text>
       </view>
     </view>
 
+    <view class="tip">个人中心仅展示已完成认证的身份信息；长者相关内容按机构授权分别开放。</view>
     <button class="danger-btn action" bindtap="logout">退出登录</button>
-  </view>
+  </block>
 </view>

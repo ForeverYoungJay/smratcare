@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -14,7 +16,7 @@
   padding: 18rpx 22rpx;
   border-radius: 18rpx;
   background: #E8F3EF;
-  color: #185C4E;
+  color: #0F6355;
   font-size: 25rpx;
   font-weight: 850;
 }
@@ -29,7 +31,7 @@
   gap: 18rpx;
   margin-top: 22rpx;
   padding: 26rpx;
-  background: linear-gradient(135deg, rgba(33, 112, 95, 0.13), rgba(255, 255, 255, 0) 58%), #ffffff;
+  background: linear-gradient(135deg, rgba(19, 123, 104, 0.13), rgba(255, 255, 255, 0) 58%), #ffffff;
 }
 
 .today-title {
@@ -69,7 +71,7 @@
 
 .summary-card strong {
   margin-top: 8rpx;
-  color: #21705F;
+  color: #137B68;
   font-size: 38rpx;
   font-weight: 900;
 }

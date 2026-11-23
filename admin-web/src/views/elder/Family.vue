@@ -232,7 +232,7 @@ import ElderNameAutocomplete from '../../components/ElderNameAutocomplete.vue'
 import { useElderOptions } from '../../composables/useElderOptions'
 import { useLiveSyncRefresh } from '../../composables/useLiveSyncRefresh'
 import { authorizeFamilyRelation, getFamilyLinkedElders, getFamilyUserPage, removeFamilyRelation, upsertFamilyUser } from '../../api/family'
-import { FAMILY_SCOPES, familyScopeSummary } from '../oa/center/adminTabs'
+import { FAMILY_PENDING_REVIEW, FAMILY_SCOPES, familyScopeSummary } from '../oa/center/adminTabs'
 import dayjs from 'dayjs'
 import { bindFamily } from '../../api/elder'
 import type { FamilyBindRequest, FamilyElderItem, FamilyUserItem, Id, PageResult } from '../../types/api'
@@ -436,7 +436,7 @@ async function reloadLinked() {
 function openAuth(item: FamilyElderItem) {
   authTarget.value = item
   authForm.scopes = item.authScopes == null ? FAMILY_SCOPES.map((s) => s.value) : item.authScopes.split(',').filter(Boolean)
-  authForm.validUntil = item.validUntil || undefined
+  authForm.validUntil = item.validUntil && item.validUntil !== FAMILY_PENDING_REVIEW ? item.validUntil : undefined
   authOpen.value = true
 }
 

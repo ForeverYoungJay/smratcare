@@ -1,8 +1,8 @@
 .card { padding: 24rpx; }
-.item { display: flex; justify-content: space-between; align-items: center; padding: 14rpx 0; border-bottom: 1rpx solid #E4E7E0; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 14rpx 0; border-bottom: 1rpx solid #F1E6DD; }
 .item:last-child { border-bottom: none; }
 .main { display: flex; flex-direction: column; }
-.name { font-size: 28rpx; color: #22332E; font-weight: 700; }
-.sub { margin-top: 6rpx; font-size: 23rpx; color: #5C6F69; }
-.small { width: 120rpx; height: 58rpx; line-height: 58rpx; font-size: 22rpx; }
+.name { font-size: 28rpx; color: #2F2A26; font-weight: 700; }
+.sub { margin-top: 6rpx; font-size: 23rpx; color: #7A6E66; }
+button.small { width: 120rpx; height: 58rpx; line-height: 58rpx; font-size: 22rpx; }
 .action { margin-top: 18rpx; }

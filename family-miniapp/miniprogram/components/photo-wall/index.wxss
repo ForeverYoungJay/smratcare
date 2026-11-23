@@ -52,7 +52,7 @@
   font-size: 40rpx;
   font-weight: 700;
   line-height: 1;
-  color: #21705F;
+  color: #3D8166;
 }
 
 .pw-add-text {

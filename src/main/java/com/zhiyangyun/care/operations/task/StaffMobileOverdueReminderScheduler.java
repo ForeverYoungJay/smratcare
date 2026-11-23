@@ -1,6 +1,8 @@
 package com.zhiyangyun.care.operations.task;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zhiyangyun.care.elder.entity.ElderProfile;
+import com.zhiyangyun.care.elder.mapper.ElderMapper;
 import com.zhiyangyun.care.entity.CareTaskDaily;
 import com.zhiyangyun.care.health.entity.HealthMedicationTask;
 import com.zhiyangyun.care.health.mapper.HealthMedicationTaskMapper;
@@ -36,12 +38,15 @@ public class StaffMobileOverdueReminderScheduler {
   private final HealthMedicationTaskMapper healthMedicationTaskMapper;
   private final OaTodoMapper todoMapper;
   private final StaffSubscribeMessageSender subscribeMessageSender;
+  private final ElderMapper elderMapper;
 
   public StaffMobileOverdueReminderScheduler(
       CareTaskDailyMapper careTaskDailyMapper,
       HealthMedicationTaskMapper healthMedicationTaskMapper,
       OaTodoMapper todoMapper,
-      StaffSubscribeMessageSender subscribeMessageSender) {
+      StaffSubscribeMessageSender subscribeMessageSender,
+      ElderMapper elderMapper) {
+    this.elderMapper = elderMapper;
     this.careTaskDailyMapper = careTaskDailyMapper;
     this.healthMedicationTaskMapper = healthMedicationTaskMapper;
     this.todoMapper = todoMapper;
@@ -64,6 +69,10 @@ public class StaffMobileOverdueReminderScheduler {
         .isNotNull(CareTaskDaily::getPlanTime)
         .lt(CareTaskDaily::getPlanTime, now)
         .last("limit " + SCAN_LIMIT));
+    List<Long> elderIds = tasks.stream().map(CareTaskDaily::getElderId).filter(java.util.Objects::nonNull).distinct().toList();
+    java.util.Map<Long, String> elderNames = elderIds.isEmpty() ? new java.util.HashMap<>()
+        : elderMapper.selectBatchIds(elderIds).stream().filter(e -> e.getFullName() != null)
+            .collect(java.util.stream.Collectors.toMap(ElderProfile::getId, ElderProfile::getFullName, (a, b) -> a));
     for (CareTaskDaily task : tasks) {
       Long staffId = task.getAssignedStaffId();
       if (staffId == null) {
@@ -72,7 +81,7 @@ public class StaffMobileOverdueReminderScheduler {
       }
       String planTimeText = task.getPlanTime() == null ? "" : task.getPlanTime().format(TIME_FMT);
       String title = "护理任务超时提醒：任务#" + task.getId()
-          + (task.getElderId() == null ? "" : "（老人 #" + task.getElderId() + "）");
+          + (elderNames.containsKey(task.getElderId()) ? "（" + elderNames.get(task.getElderId()) + "）" : "");
       String content = "今日护理任务计划时间 " + planTimeText + " 已超时未完成，请尽快处理并在员工端提交回执。";
       createTodoOnce(task.getTenantId(), task.getOrgId(), staffId, title, content, today, planTimeText);
     }

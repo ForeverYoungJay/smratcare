@@ -7,7 +7,7 @@
   margin-bottom: 8rpx;
   padding: 16rpx 18rpx;
   border-radius: 14rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #dbe3ea;
 }
 
@@ -21,20 +21,20 @@
 
 .item-title {
   font-size: 26rpx;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .item-desc {
   margin-top: 6rpx;
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
   line-height: 1.5;
 }
 
 .scope-panel {
   margin-top: 18rpx;
   padding: 18rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #d9e3ea;
   border-radius: 14rpx;
 }
@@ -46,7 +46,7 @@
   background: #ffffff;
   border: 1rpx solid #d6dfe8;
   font-size: 25rpx;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .password-panel {
@@ -54,10 +54,10 @@
   padding: 14rpx;
   border: 1rpx solid #d9e3ea;
   border-radius: 12rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
 }
 
-.password-btn {
+button.password-btn {
   margin-top: 10rpx;
   width: 180rpx;
   height: 58rpx;

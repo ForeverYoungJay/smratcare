@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 /* ===== 员工待办 · 优先级醒目 ===== */
 
 /* 顶部统计：数字大而醒目 */
@@ -79,7 +81,7 @@
   font-size: 26rpx;
 }
 
-.search-btn {
+button.search-btn {
   flex: none;
   width: 148rpx;
   height: 80rpx;
@@ -121,10 +123,10 @@
 }
 
 .filter.active {
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #137B68, #189983);
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 6rpx 16rpx rgba(33, 112, 95, 0.24);
+  box-shadow: 0 6rpx 16rpx rgba(19, 123, 104, 0.24);
 }
 
 .retry-btn {

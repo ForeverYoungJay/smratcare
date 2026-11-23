@@ -44,6 +44,7 @@ describe('administration centers', () => {
     expect(familyScopeSummary('HEALTH,PHOTO', '2026-12-31', '2026-11-18').text).toBe('健康信息、照片分享 · 至 2026-12-31')
     expect(familyScopeSummary('', null, '2026-11-18').text).toContain('无数据权限')
     expect(familyScopeSummary('HEALTH', '2026-11-17', '2026-11-18').tone).toBe('danger')
+    expect(familyScopeSummary(null, '1970-01-01', '2026-11-18').text).toContain('待核验')
   })
 
   it('offers only the card actions the backend allows for each state', () => {

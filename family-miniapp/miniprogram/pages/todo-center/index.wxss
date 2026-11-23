@@ -66,7 +66,7 @@
 
 .summary-item.done {
   background: #ecfdf3;
-  color: #21705F;
+  color: #C2552A;
 }
 
 .panel {
@@ -77,7 +77,7 @@
 
 .panel-title {
   font-size: 28rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 700;
 }
 
@@ -116,7 +116,7 @@
 
 .status {
   font-size: 21rpx;
-  color: #5C6F69;
+  color: #7A6E66;
   word-break: break-word;
 }
 
@@ -139,14 +139,14 @@
 }
 
 .priority-normal {
-  color: #21705F;
+  color: #C2552A;
   background: #ecfdf3;
 }
 
 .title {
   margin-top: 10rpx;
   font-size: 28rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 700;
   line-height: 1.45;
   word-break: break-word;
@@ -182,7 +182,7 @@
 }
 
 .action.done {
-  color: #21705F;
+  color: #C2552A;
 }
 
 .action.snoozed {

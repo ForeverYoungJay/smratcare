@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .retry-btn,
 .submit-btn {
   margin-top: 20rpx;
