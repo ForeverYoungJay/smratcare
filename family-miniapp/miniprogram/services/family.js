@@ -179,9 +179,16 @@ async function bindElder(payload) {
   );
 }
 
+// 同一长者已重新提交时，不再显示旧的驳回记录
+function visibleApplications(list) {
+  const rows = Array.isArray(list) ? list : [];
+  const pendingIds = new Set(rows.filter((item) => item.pending).map((item) => String(item.elderId)));
+  return rows.filter((item) => item.pending || !pendingIds.has(String(item.elderId)));
+}
+
 async function getPendingBindings() {
   return withFallback(
-    async () => request({ url: '/api/family/bindings/pending' }),
+    async () => visibleApplications(await request({ url: '/api/family/bindings/pending' })),
     () => []
   );
 }

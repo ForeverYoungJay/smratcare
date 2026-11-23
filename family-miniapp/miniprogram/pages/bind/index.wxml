@@ -32,10 +32,13 @@
   </view>
 
   <view class="surface bind-card pending-card" wx:if="{{pending.length}}">
-    <view class="card-title">审核进度</view>
+    <view class="card-title">申请进度</view>
     <view class="pending-row" wx:for="{{pending}}" wx:key="elderId">
-      <text>{{item.elderName}} · {{item.relation}}</text>
-      <text class="pill pill-warning">待机构审核</text>
+      <view>
+        <view>{{item.elderName}} · {{item.relation}}</view>
+        <view class="reject-reason" wx:if="{{!item.pending}}">未通过：{{item.rejectReason}}</view>
+      </view>
+      <text class="pill {{item.pending ? 'pill-warning' : 'pill-danger'}}">{{item.pending ? '待机构审核' : '未通过'}}</text>
     </view>
   </view>
 </view>

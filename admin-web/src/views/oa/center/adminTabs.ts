@@ -10,6 +10,7 @@ export const ADMIN_CENTERS: Record<string, { title: string; subTitle: string; ta
     subTitle: '家属服务申请、账号绑定与授权、反馈沟通统一受理；按事项转给责任部门办理',
     tabs: [
       { key: 'service', label: '家属服务台', path: `${P}family-service`, note: '同一申请保留稳定编号，允许转办但不丢失发起信息和沟通记录；院内备注默认不对家属可见。' },
+      { key: 'binding-review', label: '绑定审核', path: `${P}family-binding-review`, note: '家属在小程序提交的绑定申请在此核验：通过时逐项授权，驳回需写明原因，家属端可看到。', noteType: 'warning' },
       { key: 'bindings', label: '账号绑定与授权', path: `${P}family-users`, note: '亲属关系、紧急联系人、代理权和数据查看权限是不同概念，需分别核验；不能仅凭手机号授予健康、费用等敏感信息权限。', noteType: 'warning' },
       { key: 'feedback', label: '反馈与沟通', path: `${P}work-execution/family-communication`, note: '先确认事件是否影响长者安全；涉及医疗护理风险时立即通知对应部门，不在普通投诉队列中等待。', noteType: 'warning' }
     ]

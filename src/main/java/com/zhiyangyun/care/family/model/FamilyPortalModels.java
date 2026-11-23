@@ -596,6 +596,8 @@ public final class FamilyPortalModels {
     private Boolean isPrimary;
     /** true = 已提交、等待机构审核 */
     private Boolean pending;
+    /** 机构驳回原因；非空表示该申请未通过 */
+    private String rejectReason;
   }
 
   @Data

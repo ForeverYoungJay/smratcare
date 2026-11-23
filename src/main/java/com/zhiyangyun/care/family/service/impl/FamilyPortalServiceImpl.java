@@ -2294,11 +2294,25 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
             .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
             .isNull(ElderFamily::getAuthorizedAt)
             .orderByDesc(ElderFamily::getCreateTime));
-    Map<Long, ElderProfile> elderMap = loadElderMap(orgId, extractElderIds(relations));
+    // 机构驳回 = 未曾授权就被撤销；保留 30 天让家属看到原因
+    List<ElderFamily> rejected = elderFamilyMapper.selectList(
+        Wrappers.lambdaQuery(ElderFamily.class)
+            .eq(ElderFamily::getIsDeleted, 1)
+            .eq(ElderFamily::getOrgId, orgId)
+            .eq(ElderFamily::getFamilyUserId, familyUserId)
+            .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
+            .isNull(ElderFamily::getAuthorizedAt)
+            .ge(ElderFamily::getRevokedAt, LocalDateTime.now().minusDays(30))
+            .orderByDesc(ElderFamily::getRevokedAt));
+    List<ElderFamily> all = new ArrayList<>(relations);
+    all.addAll(rejected);
+    Map<Long, ElderProfile> elderMap = loadElderMap(orgId, extractElderIds(all));
     List<FamilyPortalModels.BindRelationItem> list = new ArrayList<>();
-    for (ElderFamily relation : relations) {
+    for (ElderFamily relation : all) {
       FamilyPortalModels.BindRelationItem item = toBindRelationItem(relation, elderMap.get(relation.getElderId()));
-      item.setPending(true);
+      boolean isRejected = Integer.valueOf(1).equals(relation.getIsDeleted());
+      item.setPending(!isRejected);
+      item.setRejectReason(isRejected ? defaultText(relation.getRevokeReason(), "未通过机构核验") : null);
       list.add(item);
     }
     return list;

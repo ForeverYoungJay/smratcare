@@ -29,3 +29,8 @@ export function removeFamilyRelation(relationId: Id, reason?: string) {
 export function authorizeFamilyRelation(relationId: Id, data: { scopes: string[]; validUntil?: string | null }) {
   return request.put<void>(`/api/admin/family/relations/${relationId}/authorization`, data)
 }
+
+/** 家属端自助提交、待核验的绑定申请；通过=authorizeFamilyRelation，驳回=removeFamilyRelation(reason) */
+export function getPendingFamilyRelations() {
+  return request.get<FamilyRelationItem[]>('/api/admin/family/relations/pending')
+}

@@ -31,9 +31,9 @@
       <view class="elder-avatar muted">{{item.elderName[0]}}</view>
       <view class="elder-main">
         <view class="elder-name">{{item.elderName}}</view>
-        <view class="elder-sub">{{item.relation}} · 绑定申请已提交</view>
+        <view class="elder-sub">{{item.pending ? item.relation + ' · 绑定申请已提交' : '未通过：' + item.rejectReason}}</view>
       </view>
-      <text class="pill pill-warning">待机构审核</text>
+      <text class="pill {{item.pending ? 'pill-warning' : 'pill-danger'}}" bindtap="{{item.pending ? '' : 'goBind'}}">{{item.pending ? '待机构审核' : '重新申请'}}</text>
     </view>
 
     <view class="add-link" wx:if="{{elders.length}}" bindtap="goBind">+ 绑定其他长者</view>

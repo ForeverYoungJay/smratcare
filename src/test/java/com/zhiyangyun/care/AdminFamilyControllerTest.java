@@ -44,6 +44,9 @@ class AdminFamilyControllerTest {
   @Mock
   private FamilyService familyService;
 
+  private final com.zhiyangyun.care.family.service.FamilyWechatNotifyService notifyService =
+      mock(com.zhiyangyun.care.family.service.FamilyWechatNotifyService.class);
+
   private AdminFamilyController controller;
 
   @BeforeEach
@@ -52,7 +55,8 @@ class AdminFamilyControllerTest {
         familyUserMapper,
         elderFamilyMapper,
         mock(ElderMapper.class),
-        familyService);
+        familyService,
+        notifyService);
 
     UsernamePasswordAuthenticationToken authentication =
         new UsernamePasswordAuthenticationToken(
@@ -134,5 +138,39 @@ class AdminFamilyControllerTest {
     verify(elderFamilyMapper).updateById(relation);
     assertEquals(1, relation.getIsDeleted());
     assertEquals("解除绑定", relation.getRevokeReason());
+  }
+
+  @Test
+  void rejectingPendingApplication_notifiesFamilyWithReason() {
+    ElderFamily relation = new ElderFamily();
+    relation.setId(77L);
+    relation.setOrgId(1L);
+    relation.setFamilyUserId(200L);
+    relation.setElderId(300L);
+    relation.setIsDeleted(0);
+    relation.setValidUntil(com.zhiyangyun.care.elder.support.FamilyAuthorization.PENDING_REVIEW);
+    when(elderFamilyMapper.selectById(77L)).thenReturn(relation);
+
+    controller.removeRelation(77L, "关系材料不全");
+
+    ArgumentCaptor<com.zhiyangyun.care.family.model.FamilyNotifyCommand> captor =
+        ArgumentCaptor.forClass(com.zhiyangyun.care.family.model.FamilyNotifyCommand.class);
+    verify(notifyService).notifyFamily(captor.capture());
+    assertEquals("绑定申请未通过", captor.getValue().getTitle());
+    assertEquals("原因：关系材料不全", captor.getValue().getContent());
+  }
+
+  @Test
+  void revokingApprovedBinding_doesNotSendReviewNotice() {
+    ElderFamily relation = new ElderFamily();
+    relation.setId(78L);
+    relation.setOrgId(1L);
+    relation.setIsDeleted(0);
+    relation.setAuthorizedAt(java.time.LocalDateTime.now());
+    when(elderFamilyMapper.selectById(78L)).thenReturn(relation);
+
+    controller.removeRelation(78L, "家属申请解除");
+
+    org.mockito.Mockito.verifyNoInteractions(notifyService);
   }
 }

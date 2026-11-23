@@ -59,6 +59,12 @@ export const administrationRoutes: RouteRecordRaw[] = [
             meta: { title: '家属服务中心', hidden: true }
           },
           {
+            path: 'family-binding-review',
+            name: 'OaFamilyBindingReview',
+            component: () => import('../views/elder/FamilyBindingReview.vue'),
+            meta: { title: '家属绑定审核', hidden: true }
+          },
+          {
             path: 'family-users',
             name: 'OaFamilyUsers',
             component: () => import('../views/elder/Family.vue'),

@@ -147,7 +147,12 @@ export interface FamilyRelationItem {
   phone?: string
   idCardNo?: string
   relation?: string
-  isPrimary?: boolean
+  isPrimary?: boolean | number
+  /** 审核队列：长者、申请备注、提交时间 */
+  elderId?: Id
+  elderName?: string
+  remark?: string
+  createTime?: string
 }
 
 export interface FamilyElderItem {
