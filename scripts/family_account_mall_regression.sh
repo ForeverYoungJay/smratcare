@@ -127,6 +127,19 @@ if [[ "$BIND_COUNT" -eq 0 && -n "$BIND_ID_CARD" ]]; then
   bind_resp="$(request_json POST "/api/family/bindings" \
     "{\"elderIdCardNo\":\"${BIND_ID_CARD}\",\"relation\":\"子女\",\"isPrimary\":1,\"remark\":\"回归脚本绑定\"}" "$FAMILY_TOKEN")"
   assert_ok "$bind_resp" "身份证绑定老人"
+  # 自助绑定需机构审核：提供管理员账号时由脚本代为审核通过，否则绑定停留在待审核
+  if [[ "$(printf '%s' "$bind_resp" | jq -r '.data.pending')" == "true" && -n "${ADMIN_USERNAME:-}" ]]; then
+    admin_login_resp="$(request_json POST "/api/auth/login" \
+      "{\"username\":\"${ADMIN_USERNAME}\",\"password\":\"${ADMIN_PASSWORD:-}\"}")"
+    assert_ok "$admin_login_resp" "管理员登录（审核绑定）"
+    ADMIN_TOKEN="$(printf '%s' "$admin_login_resp" | jq -r '.data.token // empty')"
+    pending_resp="$(request_json GET "/api/admin/family/relations/pending" "" "$ADMIN_TOKEN")"
+    assert_ok "$pending_resp" "查询待审核绑定"
+    RELATION_ID="$(printf '%s' "$pending_resp" | jq -r --arg phone "$FAMILY_PHONE" '[.data[] | select(.phone == $phone)][0].id // empty')"
+    approve_resp="$(request_json PUT "/api/admin/family/relations/${RELATION_ID}/authorization" \
+      '{"scopes":["HEALTH","BILLING","PHOTO","PROXY","EMERGENCY"]}' "$ADMIN_TOKEN")"
+    assert_ok "$approve_resp" "审核通过绑定"
+  fi
   bindings_resp="$(request_json GET "/api/family/bindings" "" "$FAMILY_TOKEN")"
   assert_ok "$bindings_resp" "重新查询家属绑定"
   BIND_COUNT="$(printf '%s' "$bindings_resp" | jq '.data | length')"

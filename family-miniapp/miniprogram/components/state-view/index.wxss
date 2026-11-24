@@ -42,17 +42,19 @@
 }
 
 .sv-icon {
-  width: 96rpx;
-  height: 96rpx;
-  margin: 0 auto 20rpx;
+  width: 132rpx;
+  height: 132rpx;
+  margin: 0 auto 24rpx;
   border-radius: 50%;
-  font-size: 48rpx;
-  line-height: 96rpx;
+  font-size: 60rpx;
+  line-height: 132rpx;
   font-weight: 700;
 }
 
+/* 效果图：图标坐在柔和的圆形光晕里，底部一道淡影 */
 .sv-icon--empty {
-  background: var(--brand-soft);
+  background: radial-gradient(circle at 50% 40%, #ffffff 0, var(--brand-soft) 70%);
+  box-shadow: 0 18rpx 18rpx -14rpx rgba(0, 0, 0, 0.12);
   color: var(--brand);
 }
 
@@ -69,7 +71,7 @@
 
 .sv-desc {
   margin-top: 10rpx;
-  font-size: 25rpx;
+  font-size: 23rpx;
   line-height: 1.6;
   color: var(--muted);
 }

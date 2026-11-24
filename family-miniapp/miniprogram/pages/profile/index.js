@@ -18,8 +18,25 @@ function countCapabilityAlerts(status) {
   return status.items.filter((item) => CAPABILITY_ALERT_STATUSES.has(String(item.status || '').toUpperCase())).length;
 }
 
+const MENUS = [
+  { icon: '💗', title: '我的长者', desc: '已绑定长者与切换', path: '/pages/dynamic/index' },
+  { icon: '🪪', title: '绑定审核', desc: '提交绑定申请、查看审核进度', path: '/pages/bind/index' },
+  { icon: '👨‍👩‍👧', title: '我的家庭', desc: '绑定关系管理', path: '/pages/family-management/index' },
+  { icon: '📅', title: '探访预约', desc: '到院探访与视频探视', path: '/pages/communication/index?mode=video' },
+  { icon: '🧾', title: '服务订单', desc: '生活服务申请与处理进度', path: '/pages/service-orders/index' },
+  { icon: '💳', title: '费用账单', desc: '授权账单与缴费记录', path: '/pages/payment/index' },
+  { icon: '📰', title: '家属周报', desc: '一周健康、护理与活动总结', path: '/pages/weekly-brief/index' },
+  { icon: '🔔', title: '消息设置', desc: '健康、费用、紧急通知订阅', path: '/pages/notification-settings/index' },
+  { icon: '👤', title: '我的信息', desc: '联系方式维护', path: '/pages/profile-edit/index' },
+  { icon: '🛡️', title: '隐私与授权', desc: '敏感信息访问验证', path: '/pages/settings-security/index' },
+  { icon: '📶', title: '能力状态', desc: '通知、支付、安全链路状态', path: '/pages/capability-status/index' },
+  { icon: '🗣️', title: '投诉建议', desc: '服务评价、投诉与处理进度', path: '/pages/feedback/index' },
+  { icon: '❓', title: '帮助中心', desc: '常见问题与客服联系方式', path: '/pages/help-center/index' }
+];
+
 Page({
   data: {
+    menus: MENUS,
     elderCount: 0,
     profile: null,
     capabilityAlertCount: 0,
@@ -66,7 +83,8 @@ Page({
     }
   },
   go(e) {
-    wx.navigateTo({ url: e.currentTarget.dataset.path });
+    const path = e.currentTarget.dataset.path;
+    wx.navigateTo({ url: path, fail: () => wx.switchTab({ url: path }) });
   },
   logout() {
     getApp().logout();

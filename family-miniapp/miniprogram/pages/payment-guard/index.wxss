@@ -37,7 +37,7 @@
 
 .label {
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .value {
@@ -63,7 +63,7 @@
 
 .panel-title {
   font-size: 28rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 700;
 }
 
@@ -97,7 +97,7 @@
 
 .stat-item.paid {
   background: #e9f9ef;
-  color: #21705F;
+  color: #C2552A;
 }
 
 .stat-item.pending {
@@ -120,7 +120,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border-radius: 10rpx;
   padding: 10rpx 12rpx;
 }
@@ -129,7 +129,7 @@
   width: 34rpx;
   height: 34rpx;
   border-radius: 50%;
-  background: #21705F;
+  background: #C2552A;
   color: #fff;
   font-size: 21rpx;
   text-align: center;
@@ -167,7 +167,7 @@
 
 .trade-no {
   font-size: 22rpx;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .status {
@@ -178,7 +178,7 @@
 }
 
 .status-paid {
-  color: #21705F;
+  color: #C2552A;
   background: #e9f9ef;
 }
 

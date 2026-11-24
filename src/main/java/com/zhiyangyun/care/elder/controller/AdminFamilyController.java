@@ -17,6 +17,11 @@ import com.zhiyangyun.care.elder.model.FamilyRelationItem;
 import com.zhiyangyun.care.elder.model.FamilyUserPageItem;
 import com.zhiyangyun.care.elder.model.AdminFamilyUserUpsertRequest;
 import com.zhiyangyun.care.elder.service.FamilyService;
+import com.zhiyangyun.care.elder.support.FamilyAuthorization;
+import com.zhiyangyun.care.family.model.FamilyNotifyCommand;
+import com.zhiyangyun.care.family.service.FamilyWechatNotifyService;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,6 +33,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -36,15 +42,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/family")
 public class AdminFamilyController {
+  private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AdminFamilyController.class);
   private final FamilyUserMapper familyUserMapper;
   private final ElderFamilyMapper elderFamilyMapper;
   private final ElderMapper elderMapper;
   private final FamilyService familyService;
+  private final FamilyWechatNotifyService familyWechatNotifyService;
 
   public AdminFamilyController(FamilyUserMapper familyUserMapper,
       ElderFamilyMapper elderFamilyMapper,
       ElderMapper elderMapper,
-      FamilyService familyService) {
+      FamilyService familyService,
+      FamilyWechatNotifyService familyWechatNotifyService) {
+    this.familyWechatNotifyService = familyWechatNotifyService;
     this.familyUserMapper = familyUserMapper;
     this.elderFamilyMapper = elderFamilyMapper;
     this.elderMapper = elderMapper;
@@ -164,9 +174,90 @@ public class AdminFamilyController {
       item.setIdCardNo(user == null ? null : user.getIdCardNo());
       item.setRelation(relation.getRelation());
       item.setIsPrimary(relation.getIsPrimary());
+      item.setAuthScopes(relation.getAuthScopes());
+      item.setValidUntil(relation.getValidUntil());
+      item.setAuthorizedByName(relation.getAuthorizedByName());
+      item.setAuthorizedAt(relation.getAuthorizedAt());
       items.add(item);
     }
     return Result.ok(items);
+  }
+
+  /** 家属端自助提交、待核验的绑定申请；通过用 /relations/{id}/authorization，驳回用 DELETE /relations/{id}?reason= */
+  @PreAuthorize("hasAnyRole('HR_MINISTER','DIRECTOR','SYS_ADMIN','ADMIN')")
+  @GetMapping("/relations/pending")
+  public Result<List<FamilyRelationItem>> pendingRelations() {
+    Long orgId = AuthContext.getOrgId();
+    List<ElderFamily> relations = elderFamilyMapper.selectList(Wrappers.lambdaQuery(ElderFamily.class)
+        .eq(orgId != null, ElderFamily::getOrgId, orgId)
+        .eq(ElderFamily::getIsDeleted, 0)
+        .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
+        .isNull(ElderFamily::getAuthorizedAt)
+        .orderByAsc(ElderFamily::getCreateTime));
+    if (relations.isEmpty()) {
+      return Result.ok(List.of());
+    }
+    Map<Long, FamilyUser> users = familyUserMapper.selectBatchIds(
+            relations.stream().map(ElderFamily::getFamilyUserId).distinct().toList())
+        .stream().collect(Collectors.toMap(FamilyUser::getId, u -> u, (a, b) -> a));
+    Map<Long, ElderProfile> elders = elderMapper.selectBatchIds(
+            relations.stream().map(ElderFamily::getElderId).distinct().toList())
+        .stream().collect(Collectors.toMap(ElderProfile::getId, e -> e, (a, b) -> a));
+    List<FamilyRelationItem> items = new ArrayList<>();
+    for (ElderFamily relation : relations) {
+      FamilyUser user = users.get(relation.getFamilyUserId());
+      ElderProfile elder = elders.get(relation.getElderId());
+      FamilyRelationItem item = new FamilyRelationItem();
+      item.setId(relation.getId());
+      item.setFamilyUserId(relation.getFamilyUserId());
+      item.setRealName(user == null ? null : user.getRealName());
+      item.setPhone(user == null ? null : user.getPhone());
+      item.setIdCardNo(user == null ? null : user.getIdCardNo());
+      item.setRelation(relation.getRelation());
+      item.setIsPrimary(relation.getIsPrimary());
+      item.setElderId(relation.getElderId());
+      item.setElderName(elder == null ? null : elder.getFullName());
+      item.setRemark(relation.getRemark());
+      item.setCreateTime(relation.getCreateTime());
+      items.add(item);
+    }
+    return Result.ok(items);
+  }
+
+  public record AuthorizationRequest(List<String> scopes, LocalDate validUntil) {}
+
+  /** 逐项核验后授权：健康信息、费用明细、照片分享、代理办理、紧急联系人 */
+  @PreAuthorize("hasAnyRole('HR_MINISTER','DIRECTOR','SYS_ADMIN','ADMIN')")
+  @PutMapping("/relations/{relationId}/authorization")
+  public Result<Void> authorize(@PathVariable Long relationId, @RequestBody AuthorizationRequest request) {
+    ElderFamily relation = requireRelation(relationId);
+    if (request.validUntil() != null && request.validUntil().isBefore(LocalDate.now())) {
+      throw new IllegalArgumentException("授权有效期不能早于今天");
+    }
+    boolean wasPending = FamilyAuthorization.pending(relation);
+    relation.setAuthScopes(FamilyAuthorization.normalize(request.scopes()));
+    relation.setValidUntil(request.validUntil());
+    relation.setAuthorizedByName(AuthContext.getUsername());
+    relation.setAuthorizedAt(LocalDateTime.now());
+    // validUntil 为空时也要写回 null（MyBatis-Plus 默认忽略 null 字段）
+    elderFamilyMapper.update(relation, Wrappers.lambdaUpdate(ElderFamily.class)
+        .set(ElderFamily::getValidUntil, request.validUntil())
+        .eq(ElderFamily::getId, relation.getId()));
+    if (wasPending) {
+      notifyReviewResult(relation, "绑定申请已通过",
+          "机构已核验您与长者的关系，现在可以在小程序查看已授权的信息。", "pages/dynamic/index");
+    }
+    return Result.ok(null);
+  }
+
+  private ElderFamily requireRelation(Long relationId) {
+    Long orgId = AuthContext.getOrgId();
+    ElderFamily relation = elderFamilyMapper.selectById(relationId);
+    if (relation == null || !Integer.valueOf(0).equals(relation.getIsDeleted())
+        || (orgId != null && !orgId.equals(relation.getOrgId()))) {
+      throw new IllegalArgumentException("绑定关系不存在或已撤销");
+    }
+    return relation;
   }
 
   @PreAuthorize("hasAnyRole('HR_MINISTER','DIRECTOR','SYS_ADMIN','ADMIN')")
@@ -247,6 +338,9 @@ public class AdminFamilyController {
       ElderProfile elder = elderMap.get(relation.getElderId());
       FamilyElderItem item = new FamilyElderItem();
       item.setElderId(relation.getElderId());
+      item.setRelationId(relation.getId());
+      item.setAuthScopes(relation.getAuthScopes());
+      item.setValidUntil(relation.getValidUntil());
       item.setElderName(elder == null ? null : elder.getFullName());
       item.setRelation(relation.getRelation());
       item.setIsPrimary(relation.getIsPrimary());
@@ -289,16 +383,43 @@ public class AdminFamilyController {
 
   @PreAuthorize("hasAnyRole('HR_MINISTER','DIRECTOR','SYS_ADMIN','ADMIN')")
   @DeleteMapping("/relations/{relationId}")
-  public Result<Void> removeRelation(@PathVariable Long relationId) {
+  public Result<Void> removeRelation(@PathVariable Long relationId,
+      @RequestParam(required = false) String reason) {
     Long orgId = AuthContext.getOrgId();
     ElderFamily relation = elderFamilyMapper.selectById(relationId);
     if (relation != null
         && relation.getIsDeleted() != null
         && relation.getIsDeleted() == 0
         && (orgId == null || orgId.equals(relation.getOrgId()))) {
+      // 撤销即刻生效：家属端所有查询都按 is_deleted=0 过滤；保留撤销人和原因备查
       relation.setIsDeleted(1);
+      relation.setRevokedByName(AuthContext.getUsername());
+      relation.setRevokedAt(LocalDateTime.now());
+      boolean wasPending = FamilyAuthorization.pending(relation);
+      relation.setRevokeReason(reason == null || reason.isBlank() ? "解除绑定" : reason.trim());
       elderFamilyMapper.updateById(relation);
+      if (wasPending) {
+        notifyReviewResult(relation, "绑定申请未通过", "原因：" + relation.getRevokeReason(), "pages/bind/index");
+      }
     }
     return Result.ok(null);
+  }
+
+  /** 审核结果推送失败不影响审核本身；推送日志由通知服务记录，可在运维页重试 */
+  private void notifyReviewResult(ElderFamily relation, String title, String content, String pagePath) {
+    try {
+      FamilyNotifyCommand command = new FamilyNotifyCommand();
+      command.setOrgId(relation.getOrgId());
+      command.setFamilyUserId(relation.getFamilyUserId());
+      command.setElderId(relation.getElderId());
+      command.setEventType("BINDING_REVIEW");
+      command.setLevel("normal");
+      command.setTitle(title);
+      command.setContent(content);
+      command.setPagePath(pagePath);
+      familyWechatNotifyService.notifyFamily(command);
+    } catch (RuntimeException ex) {
+      log.warn("绑定审核结果推送失败 relationId={}", relation.getId(), ex);
+    }
   }
 }

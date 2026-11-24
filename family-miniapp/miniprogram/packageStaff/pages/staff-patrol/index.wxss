@@ -1,7 +1,9 @@
+@import "../../staff-theme.wxss";
+
 .scan-card {
   margin-top: 22rpx;
   padding: 28rpx;
-  background: linear-gradient(135deg, rgba(33, 112, 95, 0.14), rgba(255, 255, 255, 0) 62%), #ffffff;
+  background: linear-gradient(135deg, rgba(19, 123, 104, 0.14), rgba(255, 255, 255, 0) 62%), #ffffff;
 }
 
 .scan-title {
@@ -27,14 +29,14 @@
 }
 
 .scan-result {
-  color: #21705F;
+  color: #137B68;
   font-size: 24rpx;
   font-weight: 850;
 }
 
 .success-text {
   margin-top: 12rpx;
-  color: #21705F;
+  color: #137B68;
 }
 
 .error-text {
@@ -74,5 +76,5 @@
 }
 
 .point-status.done {
-  color: #21705F;
+  color: #137B68;
 }

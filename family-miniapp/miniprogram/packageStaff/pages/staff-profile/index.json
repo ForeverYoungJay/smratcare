@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "员工我的"
+  "navigationBarTitleText": "员工我的",
+  "usingComponents": {
+    "staff-tabbar": "/packageStaff/components/staff-tabbar/index"
+  }
 }

@@ -3,6 +3,7 @@ Page({
     getApp().ensureLogin();
   },
   go(e) {
-    wx.navigateTo({ url: e.currentTarget.dataset.path });
+    const path = e.currentTarget.dataset.path;
+    wx.navigateTo({ url: path, fail: () => wx.switchTab({ url: path }) });
   }
 });

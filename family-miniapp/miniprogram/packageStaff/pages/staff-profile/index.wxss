@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .card {
   padding: 32rpx;
 }
@@ -69,7 +71,7 @@
   margin-top: 24rpx;
   padding: 22rpx;
   border-radius: 18rpx;
-  background: linear-gradient(135deg, rgba(33, 112, 95, 0.1), rgba(255, 255, 255, 0) 60%), #f7faf9;
+  background: linear-gradient(135deg, rgba(19, 123, 104, 0.1), rgba(255, 255, 255, 0) 60%), #f7faf9;
 }
 
 .stats-title {
@@ -93,7 +95,7 @@
 }
 
 .stats-cell strong {
-  color: #21705F;
+  color: #137B68;
   font-size: 32rpx;
   font-weight: 900;
 }
@@ -105,7 +107,7 @@
 
 .stats-records {
   margin-top: 16rpx;
-  border-top: 1rpx solid rgba(33, 112, 95, 0.12);
+  border-top: 1rpx solid rgba(19, 123, 104, 0.12);
   padding-top: 12rpx;
 }
 

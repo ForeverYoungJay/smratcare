@@ -371,6 +371,11 @@ public class FamilyPortalController {
     return Result.ok(familyPortalService.listBindings(AuthContext.getOrgId(), AuthContext.getStaffId()));
   }
 
+  @GetMapping("/bindings/pending")
+  public Result<List<FamilyPortalModels.BindRelationItem>> pendingBindings() {
+    return Result.ok(familyPortalService.listPendingBindings(AuthContext.getOrgId(), AuthContext.getStaffId()));
+  }
+
   @DeleteMapping("/bindings/{elderId}")
   public Result<Void> removeBinding(@PathVariable Long elderId) {
     familyPortalService.removeBinding(AuthContext.getOrgId(), AuthContext.getStaffId(), elderId);

@@ -103,6 +103,23 @@ const ROLE_QUICK_ENTRY_RULES = {
   }
 };
 
+// 效果图宫格图标，按页面路由匹配；未登记的入口用通用图标
+const ENTRY_ICONS = {
+  'staff-care': '🩺', 'staff-care-execution': '📋', 'staff-medical': '💊', 'staff-clinical': '⚕️',
+  'staff-logistics': '🔧', 'staff-repairs': '🔧', 'staff-meals': '🍲', 'staff-material': '📦',
+  'staff-patrol': '🚶', 'staff-handover': '📝', 'staff-incident': '⚠️', 'staff-incidents': '⚠️',
+  'staff-vitals': '❤️', 'staff-schedule': '🗓️', 'staff-attendance': '⏰', 'staff-approval': '✅',
+  'staff-todo': '☑️', 'staff-tasks': '☑️', 'staff-contacts': '📇', 'staff-report': '✍️',
+  'staff-notices': '📢', 'staff-suggestions': '💡', 'staff-receipts': '🧾', 'staff-elder-card': '🧓'
+};
+
+function withEntryIcons(entries = []) {
+  return entries.map((item) => {
+    const match = String(item.route || '').match(/pages\/([^/]+)\//);
+    return { ...item, icon: (match && ENTRY_ICONS[match[1]]) || '✦' };
+  });
+}
+
 function personalizeQuickEntries(entries = [], category = 'all') {
   const rules = ROLE_QUICK_ENTRY_RULES[category];
   if (!rules || !Array.isArray(entries) || !entries.length) return entries || [];
@@ -269,7 +286,7 @@ Page({
       const app = getApp();
       const staffUser = (app && app.globalData && app.globalData.staffUser) || {};
       const category = roleCategory(staffUser.roles || [], dashboard.roleText || '');
-      dashboard.quickEntries = personalizeQuickEntries(mergeQuickEntries(dashboard.quickEntries), category);
+      dashboard.quickEntries = withEntryIcons(personalizeQuickEntries(mergeQuickEntries(dashboard.quickEntries), category));
       const warnings = [];
       const [tasks, attendance, todoSummary, incidents, notices, myApprovals] = await Promise.all([
         loadOptional(() => getTaskList(), () => dashboard.tasks || [], '待办任务', warnings),

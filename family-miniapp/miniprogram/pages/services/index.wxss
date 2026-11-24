@@ -35,12 +35,12 @@
   height: 76rpx;
   line-height: 76rpx;
   border-radius: 20rpx;
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #C2552A, #E8794A);
   color: #ffffff;
   font-size: 32rpx;
   font-weight: 800;
   text-align: center;
-  box-shadow: 0 6rpx 14rpx rgba(33, 112, 95, 0.22);
+  box-shadow: 0 6rpx 14rpx rgba(194, 85, 42, 0.22);
 }
 
 .entry::after {

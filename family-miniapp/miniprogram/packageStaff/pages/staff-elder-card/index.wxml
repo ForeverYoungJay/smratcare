@@ -10,12 +10,15 @@
     </view>
   </view>
 
+  <view class="tip" wx:if="{{!searched}}">ⓘ 仅可查看当前岗位授权范围内的长者：按姓名查询限于今日分配给你的护理对象，扫码适用于床边核对。</view>
+
   <state-view
     loading="{{loading}}"
     error="{{loadError}}"
     empty="{{!loading && !loadError && searched && !card && matches.length === 0}}"
     empty-text="未找到匹配的老人"
-    empty-hint="确认腕带码清晰，或换姓名关键字再试。"
+    empty-hint="按姓名只能查到今天分配给你的长者；在床边请直接扫腕带或床位码。"
+    empty-icon="🧓"
     skeleton-rows="{{3}}"
     bindretry="onSearch"
   />
@@ -66,4 +69,5 @@
 
     <button class="ghost-btn reset-btn" bindtap="backToSearch">重新查询</button>
   </block>
+  <staff-tabbar current="elders" />
 </view>

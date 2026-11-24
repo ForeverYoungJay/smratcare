@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .type-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -19,9 +21,9 @@
 }
 
 .type-tab.active {
-  background: #21705F;
+  background: #137B68;
   color: #ffffff;
-  box-shadow: 0 12rpx 24rpx rgba(33, 112, 95, 0.18);
+  box-shadow: 0 12rpx 24rpx rgba(19, 123, 104, 0.18);
 }
 
 .form-card,
@@ -146,7 +148,7 @@
 
 .status-pill.success {
   background: #E8F3EF;
-  color: #21705F;
+  color: #137B68;
 }
 
 .status-pill.danger {

@@ -21,6 +21,9 @@ import com.zhiyangyun.care.elder.entity.lifecycle.ElderMedicalOutingRecord;
 import com.zhiyangyun.care.elder.entity.lifecycle.ElderOutingRecord;
 import com.zhiyangyun.care.elder.mapper.BedMapper;
 import com.zhiyangyun.care.elder.mapper.ElderFamilyMapper;
+import com.zhiyangyun.care.elder.support.FamilyAuthorization;
+import com.zhiyangyun.care.nursing.support.CareLevelNames;
+import com.zhiyangyun.care.nursing.mapper.CareLevelMapper;
 import com.zhiyangyun.care.elder.mapper.ElderMapper;
 import com.zhiyangyun.care.elder.mapper.FamilyUserMapper;
 import com.zhiyangyun.care.elder.mapper.RoomMapper;
@@ -170,6 +173,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
   private static final int WECHAT_NOTIFY_REPLAY_CACHE_MAX_SIZE = 8192;
 
   private final ElderFamilyMapper elderFamilyMapper;
+  private final CareLevelMapper careLevelMapper;
   private final ElderMapper elderMapper;
   private final FamilyUserMapper familyUserMapper;
   private final BedMapper bedMapper;
@@ -245,7 +249,9 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       FamilyPortalProperties familyPortalProperties,
       FamilyWechatNotifyService familyWechatNotifyService,
       PasswordEncoder passwordEncoder,
-      ObjectMapper objectMapper) {
+      ObjectMapper objectMapper,
+      CareLevelMapper careLevelMapper) {
+    this.careLevelMapper = careLevelMapper;
     this.elderFamilyMapper = elderFamilyMapper;
     this.elderMapper = elderMapper;
     this.familyUserMapper = familyUserMapper;
@@ -314,7 +320,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       card.setAge(calculateAge(elder.getBirthDate()));
       card.setGender(toGenderText(elder.getGender()));
       card.setRoomNo(defaultText(roomTextMap.get(elder.getId()), "房间待分配"));
-      card.setCareLevel(defaultText(elder.getCareLevel(), "待评估"));
+      card.setCareLevel(CareLevelNames.resolve(careLevelMapper, orgId, elder.getCareLevel(), "待评估"));
       String status = resolveElderStatusText(orgId, elder.getId(), elder.getStatus());
       card.setStatus(status);
       card.setStatusType(resolveStatusType(status));
@@ -466,6 +472,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
             .eq(OaNotice::getIsDeleted, 0)
             .eq(OaNotice::getOrgId, orgId)
             .eq(OaNotice::getStatus, "PUBLISHED")
+            .ne(OaNotice::getAudience, "STAFF")
             .orderByDesc(OaNotice::getPublishTime)
             .orderByDesc(OaNotice::getCreateTime));
 
@@ -580,6 +587,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
             .eq(OaNotice::getIsDeleted, 0)
             .eq(OaNotice::getOrgId, orgId)
             .eq(OaNotice::getStatus, "PUBLISHED")
+            .ne(OaNotice::getAudience, "STAFF")
             .orderByDesc(OaNotice::getPublishTime)
             .orderByDesc(OaNotice::getCreateTime)
             .last("LIMIT 200"));
@@ -879,7 +887,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
   public List<FamilyPortalModels.ActivityAlbumItem> listActivityAlbums(Long orgId, Long familyUserId, int pageNo, int pageSize,
       String scope) {
     Set<Long> liked = loadLongSetState(orgId, familyUserId, STATE_ALBUM_LIKE);
-    List<Long> boundElderIds = ensureBoundElderIds(extractElderIds(listBoundRelations(orgId, familyUserId)));
+    List<Long> boundElderIds = photoElderIds(orgId, familyUserId);
     Map<Long, ElderProfile> elderMap = loadElderMap(orgId, boundElderIds);
     String normalizedScope = normalizeAlbumScope(scope);
 
@@ -1213,7 +1221,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
 
   @Override
   public FamilyPortalModels.PaymentSummaryResponse getPaymentSummary(Long orgId, Long familyUserId, Long elderId, String month) {
-    List<Long> elderIds = extractElderIds(listBoundRelations(orgId, familyUserId));
+    List<Long> elderIds = scopedElderIds(orgId, familyUserId, FamilyAuthorization.BILLING, "费用明细");
     Long targetElderId = resolveTargetElderId(elderIds, elderId);
     String billMonth = (month == null || month.isBlank()) ? currentBillMonth() : month;
 
@@ -1307,7 +1315,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
 
   @Override
   public List<FamilyPortalModels.PaymentHistoryItem> listPaymentHistory(Long orgId, Long familyUserId, Long elderId) {
-    List<Long> elderIds = extractElderIds(listBoundRelations(orgId, familyUserId));
+    List<Long> elderIds = scopedElderIds(orgId, familyUserId, FamilyAuthorization.BILLING, "费用明细");
     Long targetElderId = resolveTargetElderId(elderIds, elderId);
     List<BillMonthly> bills = billMonthlyMapper.selectList(
         Wrappers.lambdaQuery(BillMonthly.class)
@@ -1569,7 +1577,7 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
   @Override
   public List<FamilyPortalModels.RechargeOrderItem> listRechargeOrders(Long orgId, Long familyUserId, Long elderId,
       int pageNo, int pageSize) {
-    List<Long> elderIds = ensureBoundElderIds(extractElderIds(listBoundRelations(orgId, familyUserId)));
+    List<Long> elderIds = ensureBoundElderIds(scopedElderIds(orgId, familyUserId, FamilyAuthorization.BILLING, "费用明细"));
     Long targetElderId = elderId == null ? null : resolveTargetElderId(elderIds, elderId);
 
     Page<FamilyRechargeOrder> page = familyRechargeOrderMapper.selectPage(new Page<>(Math.max(pageNo, 1), Math.max(pageSize, 1)),
@@ -2256,6 +2264,8 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       relation.setRelation(defaultText(relationText, "家属"));
       relation.setIsPrimary(switchToPrimary ? 1 : 0);
       relation.setRemark(remark);
+      // 自助申请不直接放行：等机构核验亲属关系并逐项授权后才可查看长者信息
+      relation.setValidUntil(FamilyAuthorization.PENDING_REVIEW);
       elderFamilyMapper.insert(relation);
     } else {
       if (relationText != null) {
@@ -2269,7 +2279,43 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
       }
       elderFamilyMapper.updateById(relation);
     }
-    return toBindRelationItem(relation, elder);
+    FamilyPortalModels.BindRelationItem item = toBindRelationItem(relation, elder);
+    item.setPending(FamilyAuthorization.pending(relation));
+    return item;
+  }
+
+  @Override
+  public List<FamilyPortalModels.BindRelationItem> listPendingBindings(Long orgId, Long familyUserId) {
+    List<ElderFamily> relations = elderFamilyMapper.selectList(
+        Wrappers.lambdaQuery(ElderFamily.class)
+            .eq(ElderFamily::getIsDeleted, 0)
+            .eq(ElderFamily::getOrgId, orgId)
+            .eq(ElderFamily::getFamilyUserId, familyUserId)
+            .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
+            .isNull(ElderFamily::getAuthorizedAt)
+            .orderByDesc(ElderFamily::getCreateTime));
+    // 机构驳回 = 未曾授权就被撤销；保留 30 天让家属看到原因
+    List<ElderFamily> rejected = elderFamilyMapper.selectList(
+        Wrappers.lambdaQuery(ElderFamily.class)
+            .eq(ElderFamily::getIsDeleted, 1)
+            .eq(ElderFamily::getOrgId, orgId)
+            .eq(ElderFamily::getFamilyUserId, familyUserId)
+            .eq(ElderFamily::getValidUntil, FamilyAuthorization.PENDING_REVIEW)
+            .isNull(ElderFamily::getAuthorizedAt)
+            .ge(ElderFamily::getRevokedAt, LocalDateTime.now().minusDays(30))
+            .orderByDesc(ElderFamily::getRevokedAt));
+    List<ElderFamily> all = new ArrayList<>(relations);
+    all.addAll(rejected);
+    Map<Long, ElderProfile> elderMap = loadElderMap(orgId, extractElderIds(all));
+    List<FamilyPortalModels.BindRelationItem> list = new ArrayList<>();
+    for (ElderFamily relation : all) {
+      FamilyPortalModels.BindRelationItem item = toBindRelationItem(relation, elderMap.get(relation.getElderId()));
+      boolean isRejected = Integer.valueOf(1).equals(relation.getIsDeleted());
+      item.setPending(!isRejected);
+      item.setRejectReason(isRejected ? defaultText(relation.getRevokeReason(), "未通过机构核验") : null);
+      list.add(item);
+    }
+    return list;
   }
 
   @Override
@@ -4021,13 +4067,29 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
   }
 
   private List<ElderFamily> listBoundRelations(Long orgId, Long familyUserId) {
+    LocalDate today = LocalDate.now();
     return elderFamilyMapper.selectList(
         Wrappers.lambdaQuery(ElderFamily.class)
             .eq(ElderFamily::getIsDeleted, 0)
             .eq(ElderFamily::getOrgId, orgId)
             .eq(ElderFamily::getFamilyUserId, familyUserId)
             .orderByDesc(ElderFamily::getIsPrimary)
-            .orderByDesc(ElderFamily::getUpdateTime));
+            .orderByDesc(ElderFamily::getUpdateTime))
+        .stream()
+        .filter(relation -> FamilyAuthorization.active(relation, today))
+        .toList();
+  }
+
+  /** 只返回该家属被授权查看某类信息（费用、照片）的长者 */
+  private List<Long> scopedElderIds(Long orgId, Long familyUserId, String scope, String label) {
+    List<ElderFamily> relations = listBoundRelations(orgId, familyUserId);
+    List<Long> allowed = extractElderIds(relations.stream()
+        .filter(relation -> FamilyAuthorization.allows(relation, scope))
+        .toList());
+    if (allowed.isEmpty() && !relations.isEmpty()) {
+      throw new IllegalArgumentException("当前账号未获授权查看" + label + "，请联系机构行政办理授权");
+    }
+    return allowed;
   }
 
   private List<Long> extractElderIds(List<ElderFamily> relations) {
@@ -4767,11 +4829,21 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
     return "photo";
   }
 
+  /** 个人相册只对授权“照片分享”的长者可见；集体活动相册不受影响。-1 占位避免 IN () */
+  private List<Long> photoElderIds(Long orgId, Long familyUserId) {
+    List<ElderFamily> relations = listBoundRelations(orgId, familyUserId);
+    ensureBoundElderIds(extractElderIds(relations));
+    List<Long> allowed = extractElderIds(relations.stream()
+        .filter(relation -> FamilyAuthorization.allows(relation, FamilyAuthorization.PHOTO))
+        .toList());
+    return allowed.isEmpty() ? List.of(-1L) : allowed;
+  }
+
   private void ensureFamilyAlbumVisible(Long orgId, Long familyUserId, Long albumId) {
     if (albumId == null || albumId <= 0) {
       throw new IllegalArgumentException("活动相册不存在");
     }
-    List<Long> boundElderIds = ensureBoundElderIds(extractElderIds(listBoundRelations(orgId, familyUserId)));
+    List<Long> boundElderIds = photoElderIds(orgId, familyUserId);
     Long count = oaAlbumMapper.selectCount(Wrappers.lambdaQuery(OaAlbum.class)
         .eq(OaAlbum::getIsDeleted, 0)
         .eq(OaAlbum::getOrgId, orgId)
@@ -4889,11 +4961,6 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
     if (orgId == null || familyUserId == null || elderId == null) {
       return true;
     }
-    Map<String, Object> map = readStateMap(orgId, familyUserId, STATE_SECURITY, "default");
-    String scope = defaultText(readText(map, "visibleScope"), "仅子女可查看完整健康数据");
-    if (scope.contains("全部授权")) {
-      return true;
-    }
     ElderFamily relation = elderFamilyMapper.selectOne(
         Wrappers.lambdaQuery(ElderFamily.class)
             .eq(ElderFamily::getIsDeleted, 0)
@@ -4901,6 +4968,16 @@ public class FamilyPortalServiceImpl implements FamilyPortalService {
             .eq(ElderFamily::getFamilyUserId, familyUserId)
             .eq(ElderFamily::getElderId, elderId)
             .last("LIMIT 1"));
+    // 机构核验的授权优先于家属端自己的可见范围设置
+    if (relation != null && (!FamilyAuthorization.active(relation, LocalDate.now())
+        || !FamilyAuthorization.allows(relation, FamilyAuthorization.HEALTH))) {
+      return false;
+    }
+    Map<String, Object> map = readStateMap(orgId, familyUserId, STATE_SECURITY, "default");
+    String scope = defaultText(readText(map, "visibleScope"), "仅子女可查看完整健康数据");
+    if (scope.contains("全部授权")) {
+      return true;
+    }
     // 主绑定家属是老人的第一联系人，不受“仅子女/直系家属”关系关键词限制，
     // 否则关系登记为“家属”等泛称时，唯一绑定人反而看不到完整健康数据。
     if (relation != null && Integer.valueOf(1).equals(relation.getIsPrimary())) {

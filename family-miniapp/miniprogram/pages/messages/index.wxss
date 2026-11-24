@@ -63,10 +63,10 @@
 
 .filter-item-active {
   color: #ffffff;
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #C2552A, #E8794A);
   border-color: var(--brand);
   font-weight: 800;
-  box-shadow: 0 4rpx 12rpx rgba(33, 112, 95, 0.25);
+  box-shadow: 0 4rpx 12rpx rgba(194, 85, 42, 0.25);
 }
 
 /* ---- 消息条目 ---- */

@@ -47,4 +47,5 @@
       <button class="primary-btn close-btn" bindtap="closeDetail">我知道了</button>
     </view>
   </view>
+  <staff-tabbar current="messages" />
 </view>

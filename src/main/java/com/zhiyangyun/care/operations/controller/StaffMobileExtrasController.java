@@ -1,6 +1,10 @@
 package com.zhiyangyun.care.operations.controller;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zhiyangyun.care.entity.CareTaskDaily;
+import com.zhiyangyun.care.mapper.CareTaskDailyMapper;
+import com.zhiyangyun.care.nursing.mapper.CareLevelMapper;
+import com.zhiyangyun.care.nursing.support.CareLevelNames;
 import com.zhiyangyun.care.auth.model.Result;
 import com.zhiyangyun.care.auth.security.AuthContext;
 import com.zhiyangyun.care.elder.entity.Bed;
@@ -36,6 +40,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -69,6 +75,8 @@ public class StaffMobileExtrasController {
   private final StaffMobileTaskReceiptMapper staffMobileTaskReceiptMapper;
   private final AttendanceRecordMapper attendanceRecordMapper;
   private final StaffRewardPunishmentMapper staffRewardPunishmentMapper;
+  private final CareTaskDailyMapper careTaskDailyMapper;
+  private final CareLevelMapper careLevelMapper;
 
   // ---------- 床边档案速查 ----------
 
@@ -81,10 +89,13 @@ public class StaffMobileExtrasController {
 
     ElderProfile target = null;
     List<ElderProfile> matches = new ArrayList<>();
+    // 一线员工只能按姓名查到今天分给自己（或公共任务池）的长者；扫腕带/床码视为人在床边，不受此限
+    Set<Long> scope = elderScope(orgId);
     if (elderId != null) {
       ElderProfile profile = elderProfileMapper.selectById(elderId);
       if (profile != null && Objects.equals(profile.getOrgId(), orgId)
-          && Integer.valueOf(0).equals(profile.getIsDeleted())) {
+          && Integer.valueOf(0).equals(profile.getIsDeleted())
+          && (scope == null || scope.contains(profile.getId()))) {
         target = profile;
       }
     } else {
@@ -93,7 +104,7 @@ public class StaffMobileExtrasController {
         payload.put("matches", List.of());
         return Result.ok(payload);
       }
-      matches = searchElders(orgId, text);
+      matches = searchElders(orgId, text, scope);
       if (matches.size() == 1) {
         target = matches.get(0);
       }
@@ -104,7 +115,7 @@ public class StaffMobileExtrasController {
       Map<String, Object> brief = new LinkedHashMap<>();
       brief.put("elderId", String.valueOf(profile.getId()));
       brief.put("name", profile.getFullName());
-      brief.put("careLevel", defaultText(profile.getCareLevel(), "未评估"));
+      brief.put("careLevel", CareLevelNames.resolve(careLevelMapper, orgId, profile.getCareLevel(), "未评估"));
       brief.put("roomText", resolveRoomText(orgId, profile));
       briefs.add(brief);
     }
@@ -115,7 +126,23 @@ public class StaffMobileExtrasController {
     return Result.ok(payload);
   }
 
-  private List<ElderProfile> searchElders(Long orgId, String text) {
+  /** null = 不限（管理层、医务人员）；否则为今天分配给本人或未分配的护理任务所涉及的长者 */
+  private Set<Long> elderScope(Long orgId) {
+    if (AuthContext.isAdmin() || AuthContext.isMinisterOrHigher() || AuthContext.hasRole("DIRECTOR")
+        || AuthContext.hasRole("MEDICAL_EMPLOYEE")) {
+      return null;
+    }
+    Long staffId = AuthContext.getStaffId();
+    return careTaskDailyMapper.selectList(Wrappers.lambdaQuery(CareTaskDaily.class)
+            .select(CareTaskDaily::getElderId)
+            .eq(CareTaskDaily::getIsDeleted, 0)
+            .eq(CareTaskDaily::getOrgId, orgId)
+            .eq(CareTaskDaily::getTaskDate, LocalDate.now())
+            .and(w -> w.eq(CareTaskDaily::getAssignedStaffId, staffId).or().isNull(CareTaskDaily::getAssignedStaffId)))
+        .stream().map(CareTaskDaily::getElderId).filter(Objects::nonNull).collect(Collectors.toSet());
+  }
+
+  private List<ElderProfile> searchElders(Long orgId, String text, Set<Long> scope) {
     // 扫码值优先精确匹配老人码/腕带码，其次匹配床位二维码，最后按姓名模糊
     List<ElderProfile> exact = elderProfileMapper.selectList(
         Wrappers.lambdaQuery(ElderProfile.class)
@@ -148,10 +175,14 @@ public class StaffMobileExtrasController {
       }
       return List.of();
     }
+    if (scope != null && scope.isEmpty()) {
+      return List.of();
+    }
     return elderProfileMapper.selectList(
         Wrappers.lambdaQuery(ElderProfile.class)
             .eq(ElderProfile::getIsDeleted, 0)
             .eq(ElderProfile::getOrgId, orgId)
+            .in(scope != null, ElderProfile::getId, scope)
             .like(ElderProfile::getFullName, text)
             .orderByDesc(ElderProfile::getUpdateTime)
             .last("LIMIT 8"));
@@ -164,7 +195,7 @@ public class StaffMobileExtrasController {
     card.put("gender", Integer.valueOf(1).equals(profile.getGender()) ? "男" : "女");
     card.put("age", profile.getBirthDate() == null
         ? "--" : String.valueOf(Period.between(profile.getBirthDate(), LocalDate.now()).getYears()));
-    card.put("careLevel", defaultText(profile.getCareLevel(), "未评估"));
+    card.put("careLevel", CareLevelNames.resolve(careLevelMapper, orgId, profile.getCareLevel(), "未评估"));
     card.put("riskFlags", defaultText(profile.getRiskPrecommit(), "无特殊风险标记"));
     card.put("roomText", resolveRoomText(orgId, profile));
     card.put("admissionDate", profile.getAdmissionDate() == null ? "--" : profile.getAdmissionDate().format(DATE_FMT));

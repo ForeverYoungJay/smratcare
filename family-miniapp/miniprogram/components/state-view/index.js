@@ -12,6 +12,8 @@ Component({
     empty: { type: Boolean, value: false },
     emptyText: { type: String, value: '暂无数据' },
     emptyHint: { type: String, value: '' },
+    // 效果图空态气泡里的图标，按页面语义传入
+    emptyIcon: { type: String, value: '📭' },
     // 加载骨架占位行数。
     skeletonRows: { type: Number, value: 3 },
     retryText: { type: String, value: '重新加载' }

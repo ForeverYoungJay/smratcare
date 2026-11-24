@@ -116,7 +116,8 @@ class FamilyPortalCapabilityStatusTest {
         properties,
         familyWechatNotifyService,
         mock(PasswordEncoder.class),
-        new ObjectMapper());
+        new ObjectMapper(),
+        mock(com.zhiyangyun.care.nursing.mapper.CareLevelMapper.class));
   }
 
   @Test

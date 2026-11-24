@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -23,13 +25,13 @@
 
 .summary-card strong {
   margin-top: 8rpx;
-  color: #21705F;
+  color: #137B68;
   font-size: 38rpx;
   font-weight: 900;
 }
 
 .summary-card.success strong {
-  color: #21705F;
+  color: #137B68;
 }
 
 .summary-card.warning strong {
@@ -109,7 +111,7 @@
 }
 
 .filter.active {
-  background: #21705F;
+  background: #137B68;
   color: #ffffff;
 }
 
@@ -159,7 +161,7 @@
 
 .status-pill.done {
   background: #E8F3EF;
-  color: #21705F;
+  color: #137B68;
 }
 
 .report-line {

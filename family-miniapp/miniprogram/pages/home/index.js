@@ -68,6 +68,16 @@ Page({
     weeklyBrief: null,
     currentTime: '',
     entries: buildEntries(0),
+    services: [
+      { icon: '💗', name: '我的长者', path: '/pages/dynamic/index' },
+      { icon: '🌿', name: '照护动态', path: '/pages/care-log/index' },
+      { icon: '📅', name: '探访预约', path: '/pages/communication/index?mode=video' },
+      { icon: '💳', name: '费用账单', path: '/pages/payment/index' },
+      { icon: '☎️', name: '联系院方', path: '/pages/communication/index' },
+      { icon: '🧺', name: '生活服务', path: '/pages/service-mall/index' },
+      { icon: '🎨', name: '长者活动', path: '/pages/activity-album/index' },
+      { icon: '🗣️', name: '意见反馈', path: '/pages/feedback/index' }
+    ],
     capabilityAlertCount: 0,
     runtimeNotice: ''
   },
@@ -220,7 +230,10 @@ Page({
   },
   goPage(e) {
     const path = e.currentTarget.dataset.path;
-    wx.navigateTo({ url: path });
+    wx.navigateTo({ url: path, fail: () => wx.switchTab({ url: path }) });
+  },
+  goElders() {
+    wx.switchTab({ url: '/pages/dynamic/index' });
   },
   goMessageDetail(e) {
     const id = e.currentTarget.dataset.id;

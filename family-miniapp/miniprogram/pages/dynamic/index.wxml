@@ -1,14 +1,54 @@
 <view class="container">
   <view class="page-head">
-    <view class="section-title">长者动态中心</view>
-    <view class="section-subtitle">一处汇总长者的照护、健康与生活动态</view>
+    <view class="section-title">我的长者</view>
+    <view class="section-subtitle">可绑定多位长者；健康、费用、相册分别授权</view>
   </view>
 
-  <view class="grid">
-    <view class="grid-item surface" wx:for="{{entries}}" wx:key="path" data-path="{{item.path}}" bindtap="go">
-      <view class="grid-icon">{{item.icon}}</view>
-      <view class="grid-name">{{item.name}}</view>
-      <view class="grid-desc">{{item.desc}}</view>
+  <state-view loading="{{loading}}" error="{{loadError}}" skeleton-rows="{{3}}" bind:retry="loadData" />
+
+  <block wx:if="{{!loading && !loadError}}">
+    <view class="bind-card" wx:if="{{!elders.length}}">
+      <view class="bind-title">把关怀与信任连接起来</view>
+      <view class="bind-text">提交申请并完成亲属关系审核；审核通过后显示长者卡片、照护动态和健康摘要。</view>
+      <button class="bind-btn" bindtap="goBind">申请绑定长者 →</button>
     </view>
-  </view>
+
+    <view
+      wx:for="{{elders}}"
+      wx:key="elderId"
+      class="surface elder-row {{item.elderId == selectedElderId ? 'current' : ''}}"
+      data-index="{{index}}"
+      bindtap="selectElder">
+      <view class="elder-avatar">{{item.elderName[0]}}</view>
+      <view class="elder-main">
+        <view class="elder-name">{{item.elderName}}</view>
+        <view class="elder-sub">{{item.relation}}{{item.isPrimary ? ' · 主要联系人' : ''}}</view>
+      </view>
+      <text class="pill {{item.elderId == selectedElderId ? 'pill-success' : 'pill-normal'}}">{{item.elderId == selectedElderId ? '当前查看' : '切换'}}</text>
+    </view>
+
+    <view wx:for="{{pending}}" wx:key="elderId" class="surface elder-row">
+      <view class="elder-avatar muted">{{item.elderName[0]}}</view>
+      <view class="elder-main">
+        <view class="elder-name">{{item.elderName}}</view>
+        <view class="elder-sub">{{item.pending ? item.relation + ' · 绑定申请已提交' : '未通过：' + item.rejectReason}}</view>
+      </view>
+      <text class="pill {{item.pending ? 'pill-warning' : 'pill-danger'}}" bindtap="{{item.pending ? '' : 'goBind'}}">{{item.pending ? '待机构审核' : '重新申请'}}</text>
+    </view>
+
+    <view class="add-link" wx:if="{{elders.length}}" bindtap="goBind">+ 绑定其他长者</view>
+
+    <view class="sec-head">
+      <text class="sec-title">授权后可用</text>
+      <text class="sec-hint">按业务权限显示</text>
+    </view>
+    <view class="svc-grid">
+      <view class="svc-tile {{elders.length ? '' : 'locked'}}" wx:for="{{entries}}" wx:key="path" data-path="{{item.path}}" bindtap="go">
+        <view class="svc-icon">{{item.icon}}</view>
+        <text class="svc-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="tip">ⓘ 不同家属身份可见范围不同。医嘱、原始病历等内部记录不会默认对所有家属开放。</view>
+  </block>
 </view>

@@ -1,0 +1,15 @@
+<view class="tabbar-space"></view>
+<view class="tabbar" role="tablist">
+  <view
+    wx:for="{{tabs}}"
+    wx:key="key"
+    class="tab {{item.key === current ? 'active' : ''}}"
+    role="tab"
+    aria-selected="{{item.key === current}}"
+    data-key="{{item.key}}"
+    data-path="{{item.path}}"
+    bindtap="onTap">
+    <image class="icon" src="/packageStaff/assets/tab-{{item.icon}}-{{item.key === current ? 'active' : 'normal'}}.png" mode="aspectFit" />
+    <text>{{item.text}}</text>
+  </view>
+</view>

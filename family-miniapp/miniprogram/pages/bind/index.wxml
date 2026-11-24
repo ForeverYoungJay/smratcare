@@ -19,7 +19,7 @@
 
     <view class="field switch-field">
       <text class="label">设为主要联系人</text>
-      <switch checked="{{form.isPrimary === 1}}" bindchange="onPrimaryChange" color="#21705F" />
+      <switch checked="{{form.isPrimary === 1}}" bindchange="onPrimaryChange" color="#C2552A" />
     </view>
 
     <view class="field">
@@ -27,6 +27,18 @@
       <textarea class="textarea" value="{{form.remark}}" bindinput="onRemarkInput" maxlength="120" placeholder="例如：仅子女可查看完整健康档案" />
     </view>
 
-    <button class="primary-btn" bindtap="onBind" loading="{{loading}}">完成绑定</button>
+    <view class="hint">提交后由机构核验亲属关系，并按健康、费用、照片等分别授权；手机号相同不会自动开放长者信息。</view>
+    <button class="primary-btn" bindtap="onBind" loading="{{loading}}">提交绑定申请</button>
+  </view>
+
+  <view class="surface bind-card pending-card" wx:if="{{pending.length}}">
+    <view class="card-title">申请进度</view>
+    <view class="pending-row" wx:for="{{pending}}" wx:key="elderId">
+      <view>
+        <view>{{item.elderName}} · {{item.relation}}</view>
+        <view class="reject-reason" wx:if="{{!item.pending}}">未通过：{{item.rejectReason}}</view>
+      </view>
+      <text class="pill {{item.pending ? 'pill-warning' : 'pill-danger'}}">{{item.pending ? '待机构审核' : '未通过'}}</text>
+    </view>
   </view>
 </view>

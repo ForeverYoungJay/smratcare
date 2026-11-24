@@ -1,6 +1,6 @@
 .card { padding: 24rpx; }
-.item { margin-top: 14rpx; background: #FAFAF7; border-radius: 14rpx; border: 1rpx solid #E4E7E0; padding: 16rpx; }
+.item { margin-top: 14rpx; background: #FFFCF9; border-radius: 14rpx; border: 1rpx solid #F1E6DD; padding: 16rpx; }
 .row { display: flex; justify-content: space-between; margin-top: 8rpx; }
-.label { font-size: 22rpx; color: #5C6F69; }
-.value { font-size: 24rpx; color: #22332E; }
-.state { font-size: 24rpx; color: #21705F; }
+.label { font-size: 22rpx; color: #7A6E66; }
+.value { font-size: 24rpx; color: #2F2A26; }
+.state { font-size: 24rpx; color: #C2552A; }

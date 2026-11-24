@@ -2,7 +2,7 @@
   min-height: 100vh;
   padding: 0 20rpx 132rpx;
   box-sizing: border-box;
-  background: #F7F6F2;
+  background: var(--bg);
 }
 
 .runtime-tip {
@@ -24,19 +24,19 @@
   align-items: center;
   justify-content: space-between;
   padding: 22rpx 0 14rpx;
-  background: #F7F6F2;
+  background: var(--bg);
 }
 
 .chat-title {
   font-size: 34rpx;
   font-weight: 800;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .chat-subtitle {
   margin-top: 4rpx;
   font-size: 22rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .role-state {
@@ -65,13 +65,13 @@
   box-sizing: border-box;
   border-radius: 18rpx;
   background: rgba(255, 255, 255, 0.72);
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   color: #566b65;
 }
 
 .role-tab.active {
-  background: #21705F;
-  border-color: #21705F;
+  background: #C2552A;
+  border-color: #C2552A;
   color: #ffffff;
   box-shadow: 0 14rpx 28rpx rgba(31, 122, 105, 0.18);
 }
@@ -178,14 +178,14 @@
   justify-content: center;
   flex: 0 0 64rpx;
   background: #ffffff;
-  color: #21705F;
+  color: #C2552A;
   font-size: 24rpx;
   font-weight: 800;
   box-shadow: 0 8rpx 20rpx rgba(46, 64, 58, 0.08);
 }
 
 .mine .avatar {
-  background: #21705F;
+  background: #C2552A;
   color: #fff;
 }
 
@@ -251,12 +251,12 @@
   width: 26rpx;
   height: 26rpx;
   border-radius: 50%;
-  background: #21705F;
+  background: #C2552A;
   box-shadow: 0 0 0 8rpx rgba(31, 122, 105, 0.12);
 }
 
 .mine .voice-icon {
-  background: #185C4E;
+  background: #A8461F;
 }
 
 .voice-icon.playing {
@@ -273,7 +273,7 @@
 .wave text {
   width: 6rpx;
   border-radius: 999rpx;
-  background: #21705F;
+  background: #C2552A;
 }
 
 .wave text:nth-child(1) { height: 16rpx; }
@@ -284,7 +284,7 @@
 
 .voice-duration {
   font-size: 23rpx;
-  color: #185C4E;
+  color: #A8461F;
 }
 
 .visit-bubble {
@@ -319,7 +319,7 @@
   height: 240rpx;
   border-radius: 16rpx;
   overflow: hidden;
-  background: #22332E;
+  background: #2F2A26;
 }
 
 .chat-bottom {
@@ -335,7 +335,7 @@
   padding: 22rpx;
   border-radius: 24rpx 24rpx 18rpx 18rpx;
   background: #ffffff;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   box-shadow: 0 18rpx 54rpx rgba(34, 51, 46, 0.18);
 }
 
@@ -353,7 +353,7 @@
   flex: 1;
   margin: 0;
   padding: 0;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #dbe8e2;
   border-radius: 18rpx;
   height: 118rpx;
@@ -367,7 +367,7 @@
   line-height: 48rpx;
   margin: 18rpx auto 8rpx;
   border-radius: 14rpx;
-  background: #21705F;
+  background: #C2552A;
   color: #ffffff;
   font-size: 22rpx;
   font-weight: 800;
@@ -381,17 +381,17 @@
 }
 
 .visit-tool .tool-icon {
-  background: #E8F3EF;
-  color: #21705F;
+  background: #FDEEE5;
+  color: #C2552A;
 }
 
 .visit-tool.active {
-  background: #E8F3EF;
-  border-color: #21705F;
+  background: #FDEEE5;
+  border-color: #C2552A;
 }
 
 .visit-tool.active .tool-icon {
-  background: #21705F;
+  background: #C2552A;
   color: #ffffff;
 }
 
@@ -410,7 +410,7 @@
 .visit-panel-title {
   font-size: 27rpx;
   font-weight: 800;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .visit-panel-subtitle {
@@ -419,7 +419,7 @@
   color: #7a8983;
 }
 
-.visit-close {
+button.visit-close {
   width: 52rpx;
   height: 52rpx;
   line-height: 48rpx;
@@ -448,12 +448,12 @@
   height: 72rpx;
   padding: 0 18rpx;
   border-radius: 16rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   border: 1rpx solid #dbe5e1;
   font-size: 25rpx;
 }
 
-.visit-submit {
+button.visit-submit {
   width: 140rpx;
   height: 72rpx;
   line-height: 72rpx;
@@ -487,13 +487,13 @@
   height: 76rpx;
   margin: 0 auto 18rpx;
   border-radius: 50%;
-  background: #21705F;
+  background: #C2552A;
   box-shadow: 0 0 0 18rpx rgba(31, 122, 105, 0.12);
 }
 
 .record-title {
   font-size: 28rpx;
-  color: #22332E;
+  color: #2F2A26;
   font-weight: 800;
 }
 
@@ -526,7 +526,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .add-action {
@@ -547,14 +547,14 @@
   border-radius: 10rpx;
   margin: 0;
   background: #ffffff;
-  border: 1rpx solid #D7DED8;
+  border: 1rpx solid #EADFD6;
   box-sizing: border-box;
 }
 
 .chat-input {
   padding: 0 22rpx;
   font-size: 27rpx;
-  color: #22332E;
+  color: #2F2A26;
 }
 
 .hold-voice {
@@ -597,7 +597,7 @@
   position: relative;
   width: 24rpx;
   height: 32rpx;
-  border: 4rpx solid #22332E;
+  border: 4rpx solid #2F2A26;
   border-radius: 14rpx;
   box-sizing: border-box;
 }
@@ -609,7 +609,7 @@
   bottom: -12rpx;
   width: 30rpx;
   height: 18rpx;
-  border: 4rpx solid #22332E;
+  border: 4rpx solid #2F2A26;
   border-top: 0;
   border-radius: 0 0 18rpx 18rpx;
   transform: translateX(-50%);
@@ -624,7 +624,7 @@
   width: 4rpx;
   height: 10rpx;
   border-radius: 999rpx;
-  background: #22332E;
+  background: #2F2A26;
   transform: translateX(-50%);
 }
 
@@ -632,7 +632,7 @@
   width: 36rpx;
   height: 26rpx;
   padding: 5rpx 4rpx;
-  border: 3rpx solid #22332E;
+  border: 3rpx solid #2F2A26;
   border-radius: 5rpx;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -644,7 +644,7 @@
   display: block;
   height: 3rpx;
   border-radius: 999rpx;
-  background: #22332E;
+  background: #2F2A26;
 }
 
 @keyframes pulse {

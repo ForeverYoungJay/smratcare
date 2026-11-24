@@ -6,7 +6,7 @@
 .loading {
   text-align: center;
   font-size: 26rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .summary-grid {
@@ -27,12 +27,12 @@
 
 .k {
   font-size: 23rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }
 
 .v {
   font-size: 23rpx;
-  color: #22332E;
+  color: #2F2A26;
   text-align: right;
 }
 
@@ -40,8 +40,8 @@
   margin-top: 10rpx;
   padding: 12rpx;
   border-radius: 10rpx;
-  background: #FAFAF7;
-  border: 1rpx solid #E4E7E0;
+  background: #FFFCF9;
+  border: 1rpx solid #F1E6DD;
 }
 
 .line-top {
@@ -85,7 +85,7 @@
   padding: 16rpx;
   border: 1rpx solid #dbe3ea;
   border-radius: 10rpx;
-  background: #FAFAF7;
+  background: #FFFCF9;
   font-size: 24rpx;
 }
 
@@ -116,5 +116,5 @@
   margin-top: 12rpx;
   text-align: center;
   font-size: 23rpx;
-  color: #5C6F69;
+  color: #7A6E66;
 }

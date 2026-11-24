@@ -1,4 +1,4 @@
-const { bindElder } = require('../../services/family');
+const { bindElder, getPendingBindings } = require('../../services/family');
 
 function normalizeIdCard(value) {
   return String(value || '').trim().replace(/\s+/g, '').toUpperCase();
@@ -11,6 +11,7 @@ function isValidIdCard(value) {
 Page({
   data: {
     loading: false,
+    pending: [],
     relations: ['子女', '配偶', '兄弟姐妹', '其他亲属'],
     relationIndex: 0,
     form: {
@@ -22,7 +23,17 @@ Page({
     }
   },
   onShow() {
-    getApp().ensureLogin();
+    if (getApp().ensureLogin()) {
+      this.loadPending();
+    }
+  },
+  async loadPending() {
+    try {
+      const list = await getPendingBindings();
+      this.setData({ pending: Array.isArray(list) ? list : [] });
+    } catch (error) {
+      this.setData({ pending: [] });
+    }
   },
   parseBindToken(rawText) {
     const text = String(rawText || '').trim();
@@ -141,10 +152,20 @@ Page({
         isPrimary,
         remark
       });
+      if (resp && resp.pending) {
+        // 待机构核验亲属关系后才开放长者信息，留在本页展示审核进度
+        wx.showModal({
+          title: '已提交绑定申请',
+          content: '机构核验亲属关系并完成授权后，即可查看长者信息。如需加急请联系院方行政。',
+          showCancel: false
+        });
+        this.loadPending();
+        return;
+      }
       const app = getApp();
       app.globalData.selectedElderId = resp && resp.elderId ? Number(resp.elderId) : null;
       app.globalData.refreshHomeAfterBinding = true;
-      wx.showToast({ title: '绑定成功', icon: 'success' });
+      wx.showToast({ title: '已更新绑定信息', icon: 'success' });
       setTimeout(() => wx.navigateBack(), 500);
     } catch (error) {
       wx.showToast({ title: error.message || '绑定失败，请核对信息', icon: 'none' });

@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .filter-row {
   display: flex;
   gap: 12rpx;
@@ -17,7 +19,7 @@
 }
 
 .filter.active {
-  background: #21705F;
+  background: #137B68;
   color: #ffffff;
 }
 

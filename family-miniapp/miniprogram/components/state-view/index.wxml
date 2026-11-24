@@ -16,7 +16,7 @@
 
 <!-- 空态 -->
 <view class="sv-state surface" wx:elif="{{empty}}">
-  <view class="sv-icon sv-icon--empty">☺</view>
+  <view class="sv-icon sv-icon--empty">{{emptyIcon}}</view>
   <view class="sv-title">{{emptyText}}</view>
   <view class="sv-desc" wx:if="{{emptyHint}}">{{emptyHint}}</view>
   <slot name="empty-action"></slot>

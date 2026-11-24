@@ -29,7 +29,7 @@
 .contact-duty { margin-top: 6rpx; font-size: 23rpx; color: var(--muted); }
 .contact-phone { margin-top: 6rpx; font-size: 25rpx; color: var(--brand); letter-spacing: 1rpx; }
 
-.call-btn {
+button.call-btn {
   flex: none;
   width: 132rpx;
   height: 64rpx;

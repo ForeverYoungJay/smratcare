@@ -124,6 +124,9 @@ public interface FamilyPortalService {
 
   List<FamilyPortalModels.BindRelationItem> listBindings(Long orgId, Long familyUserId);
 
+  /** 本人已提交、等待机构审核的绑定申请 */
+  List<FamilyPortalModels.BindRelationItem> listPendingBindings(Long orgId, Long familyUserId);
+
   void removeBinding(Long orgId, Long familyUserId, Long elderId);
 
   FamilyPortalModels.ProfileResponse getProfile(Long orgId, Long familyUserId);

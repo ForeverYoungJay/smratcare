@@ -1,3 +1,5 @@
+@import "../../staff-theme.wxss";
+
 .search-row {
   display: flex;
   gap: 12rpx;
@@ -15,7 +17,7 @@
   font-size: 24rpx;
 }
 
-.search-btn {
+button.search-btn {
   width: 140rpx;
 }
 
@@ -41,7 +43,7 @@
   width: 78rpx;
   height: 78rpx;
   border-radius: 24rpx;
-  background: linear-gradient(135deg, #21705F, #3D7FA6);
+  background: linear-gradient(135deg, #137B68, #3D7FA6);
   color: #ffffff;
   font-size: 32rpx;
   font-weight: 900;
@@ -67,7 +69,7 @@
   line-height: 1.45;
 }
 
-.call-btn {
+button.call-btn {
   flex: none;
   width: 116rpx;
   height: 62rpx;

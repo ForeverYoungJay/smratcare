@@ -49,10 +49,10 @@
 }
 
 .range.active {
-  background: linear-gradient(135deg, #21705F, #2E8A72);
+  background: linear-gradient(135deg, #C2552A, #E8794A);
   color: #ffffff;
   font-weight: 800;
-  box-shadow: 0 4rpx 12rpx rgba(33, 112, 95, 0.25);
+  box-shadow: 0 4rpx 12rpx rgba(194, 85, 42, 0.25);
 }
 
 /* ---- 最新数值四宫格（数值醒目） ---- */
@@ -67,7 +67,7 @@
   padding: 22rpx 24rpx;
   border-radius: 16rpx;
   background: var(--brand-soft);
-  border: 1rpx solid rgba(33, 112, 95, 0.1);
+  border: 1rpx solid rgba(194, 85, 42, 0.1);
 }
 
 .k {
@@ -115,7 +115,7 @@
 .bar {
   height: 100%;
   border-radius: 999rpx;
-  background: linear-gradient(90deg, #21705F, #2E8A72);
+  background: linear-gradient(90deg, #C2552A, #E8794A);
 }
 
 .value {
